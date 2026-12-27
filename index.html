@@ -143,7 +143,7 @@
 
     /* Hero Giant Monograph Typography (Crowning visibly above & across carousel) */
     .hero-giant-text {
-      font-size: clamp(3.9rem, 16.5vw, 15.8rem);
+      font-size: clamp(3rem, 16vw, 15.8rem);
       line-height: 0.86;
       letter-spacing: 0.02em;
       user-select: none;
@@ -314,7 +314,7 @@
 
       <!-- Borderless 3D Depth Carousel Stage (shifted gently lower so giant title breathes above) -->
       <div id="heroStage"
-           class="hero-stage relative w-full max-w-6xl mx-auto h-[375px] sm:h-[455px] md:h-[500px] mt-10 sm:mt-16 select-none cursor-grab active:cursor-grabbing"
+           class="hero-stage relative w-full max-w-6xl mx-auto h-[320px] sm:h-[455px] md:h-[500px] mt-7 sm:mt-16 select-none cursor-grab active:cursor-grabbing"
            aria-label="Featured Works Carousel">
         <!-- Rendered dynamically via JS -->
       </div>
@@ -449,7 +449,7 @@
 
         <!-- 3D Orbital Stage -->
         <div id="orbitStage"
-             class="orbit-stage relative w-full h-[420px] sm:h-[505px] md:h-[545px] overflow-hidden select-none cursor-grab active:cursor-grabbing">
+             class="orbit-stage relative w-full h-[350px] sm:h-[505px] md:h-[545px] overflow-hidden select-none cursor-grab active:cursor-grabbing">
           <!-- Subtle Warm Orbital Ellipses -->
           <div class="absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-[940px] h-[215px] sm:h-[260px] rounded-[50%] border border-amberfilm/15 pointer-events-none"></div>
           <div class="absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 w-[64%] max-w-[650px] h-[140px] sm:h-[175px] rounded-[50%] border border-dashed border-cream/10 pointer-events-none"></div>
@@ -506,10 +506,10 @@
       </div>
 
       <!-- ================================================================ -->
-      <!-- VIEW B: BORDERLESS MASONRY GALLERY GRID                          -->
+      <!-- VIEW B: BORDERLESS MASONRY GALLERY GRID (2-COL MOBILE / 3-COL LG)-->
       <!-- ================================================================ -->
       <div id="gridViewContainer" class="hidden">
-        <div id="masonryGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-7 sm:gap-9 space-y-9">
+        <div id="masonryGrid" class="columns-2 md:columns-3 gap-3.5 sm:gap-7 lg:gap-9">
           <!-- Rendered dynamically via JS -->
         </div>
       </div>
@@ -530,8 +530,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-8">
       <div class="reveal-block grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
 
-        <!-- Left: Sheldon's Uploaded Mirror Portrait (Clean & Borderless) -->
-        <div class="lg:col-span-5 max-w-md mx-auto lg:mx-0 w-full">
+        <!-- Left: Sheldon's Uploaded Mirror Portrait (Balanced mobile width) -->
+        <div class="lg:col-span-5 max-w-[260px] sm:max-w-sm lg:max-w-md mx-auto lg:mx-0 w-full">
           <div class="overflow-hidden rounded-md shadow-[0_24px_65px_rgba(27,25,23,0.16)] bg-linen">
             <img id="aboutPortraitImg"
                  src="images/about/sheldon-about.jpg"
@@ -1104,19 +1104,19 @@
 
         if (mode === 'hero') {
           if (ratio > 1.18) {
-            img.className = `hero-img ${base} w-[285px] h-[196px] sm:w-[385px] sm:h-[264px] md:w-[440px] md:h-[298px]`;
+            img.className = `hero-img ${base} w-[250px] h-[172px] sm:w-[385px] sm:h-[264px] md:w-[440px] md:h-[298px]`;
           } else if (ratio >= 0.88) {
-            img.className = `hero-img ${base} w-[245px] h-[245px] sm:w-[325px] sm:h-[325px] md:w-[360px] md:h-[360px]`;
+            img.className = `hero-img ${base} w-[220px] h-[220px] sm:w-[325px] sm:h-[325px] md:w-[360px] md:h-[360px]`;
           } else {
-            img.className = `hero-img ${base} w-[228px] h-[325px] sm:w-[282px] sm:h-[404px] md:w-[310px] md:h-[440px]`;
+            img.className = `hero-img ${base} w-[196px] h-[278px] sm:w-[282px] sm:h-[404px] md:w-[310px] md:h-[440px]`;
           }
         } else {
           if (ratio > 1.18) {
-            img.className = `orbit-img ${base} w-[260px] h-[178px] sm:w-[340px] sm:h-[232px] md:w-[390px] md:h-[264px]`;
+            img.className = `orbit-img ${base} w-[235px] h-[160px] sm:w-[340px] sm:h-[232px] md:w-[390px] md:h-[264px]`;
           } else if (ratio >= 0.88) {
-            img.className = `orbit-img ${base} w-[230px] h-[230px] sm:w-[290px] sm:h-[290px] md:w-[320px] md:h-[320px]`;
+            img.className = `orbit-img ${base} w-[205px] h-[205px] sm:w-[290px] sm:h-[290px] md:w-[320px] md:h-[320px]`;
           } else {
-            img.className = `orbit-img ${base} w-[208px] h-[296px] sm:w-[248px] sm:h-[354px] md:w-[270px] md:h-[386px]`;
+            img.className = `orbit-img ${base} w-[186px] h-[265px] sm:w-[248px] sm:h-[354px] md:w-[270px] md:h-[386px]`;
           }
         }
       }
@@ -1300,7 +1300,7 @@
                    alt="${escapeHtml(item.titleEn)}"
                    draggable="false"
                    decoding="async"
-                   class="hero-img block w-[228px] h-[325px] sm:w-[282px] sm:h-[404px] md:w-[310px] md:h-[440px] object-cover gallery-photo pointer-events-none" />
+                   class="hero-img block w-[196px] h-[278px] sm:w-[282px] sm:h-[404px] md:w-[310px] md:h-[440px] object-cover gallery-photo pointer-events-none" />
             </div>
           </div>
         `).join('');
@@ -1345,7 +1345,7 @@
         if (!items.length) return;
         const n = items.length;
         const vw = window.innerWidth;
-        const spreadX = vw < 640 ? 150 : vw < 1024 ? 230 : 288;
+        const spreadX = vw < 640 ? 128 : vw < 1024 ? 230 : 288;
 
         document.querySelectorAll('#heroStage .hero-card').forEach(card => {
           const idx = Number(card.getAttribute('data-hero-idx'));
@@ -1491,7 +1491,7 @@
                    alt="${escapeHtml(item.titleEn)}"
                    draggable="false"
                    decoding="async"
-                   class="orbit-img block w-[208px] h-[296px] sm:w-[248px] sm:h-[354px] md:w-[270px] md:h-[386px] object-cover gallery-photo pointer-events-none" />
+                   class="orbit-img block w-[186px] h-[265px] sm:w-[248px] sm:h-[354px] md:w-[270px] md:h-[386px] object-cover gallery-photo pointer-events-none" />
             </div>
           </div>
         `).join('');
@@ -1541,7 +1541,7 @@
         const isSmall = stageW < 640;
 
         const compactFactor = n <= 4 ? 0.72 : 1.0;
-        const rx = (isSmall ? Math.min(stageW * 0.44, 170) : Math.min(stageW * 0.40, 445)) * compactFactor;
+        const rx = (isSmall ? Math.min(stageW * 0.42, 138) : Math.min(stageW * 0.40, 445)) * compactFactor;
         const ry = (isSmall ? 26 : 78) * compactFactor;
 
         document.querySelectorAll('#orbitTrack .orbit-card').forEach(card => {
@@ -1610,24 +1610,24 @@
         });
       }
 
-      // ── BORDERLESS MASONRY GRID ────────────────────────────────────────────
+      // ── BORDERLESS MASONRY GRID (2-COL ON MOBILE, LEVEL TOPS VIA MB) ───────
       function buildMasonryGrid(items) {
         const grid = document.getElementById('masonryGrid');
         grid.innerHTML = items.map((item, idx) => `
           <figure data-grid-idx="${idx}"
-                  class="group break-inside-avoid cursor-pointer animate-fade-up"
-                  style="animation-delay: ${Math.min(idx * 40, 320)}ms;">
-            <div class="overflow-hidden rounded-sm bg-linen shadow-[0_12px_34px_rgba(27,25,23,0.12)]">
+                  class="group break-inside-avoid mb-5 sm:mb-8 cursor-pointer animate-fade-up"
+                  style="animation-delay: ${Math.min(idx * 35, 280)}ms;">
+            <div class="overflow-hidden rounded-sm bg-linen shadow-[0_8px_24px_rgba(27,25,23,0.11)] sm:shadow-[0_12px_34px_rgba(27,25,23,0.12)]">
               <img src="${escapeHtml(item.url)}"
                    alt="${escapeHtml(item.titleEn)}"
                    decoding="async"
                    class="w-full h-auto block gallery-photo group-hover:scale-[1.02]" />
             </div>
-            <figcaption class="mt-3 px-0.5 flex items-baseline gap-2.5 min-w-0">
-              <span class="font-mono text-xs tracking-[0.14em] text-bronze shrink-0">
+            <figcaption class="mt-2 sm:mt-3 px-0.5 flex items-baseline gap-1.5 sm:gap-2.5 min-w-0">
+              <span class="font-mono text-[10px] sm:text-xs tracking-[0.12em] sm:tracking-[0.14em] text-bronze shrink-0">
                 ${escapeHtml(item.frameNo || pad2(idx + 1))}
               </span>
-              <span class="font-serif text-sm sm:text-base text-ink group-hover:text-bronze transition-colors truncate">
+              <span class="font-serif text-xs sm:text-base text-ink group-hover:text-bronze transition-colors truncate">
                 ${escapeHtml(item.titleEn)}
               </span>
               <span class="text-xs text-stone font-normal truncate hidden sm:inline">
