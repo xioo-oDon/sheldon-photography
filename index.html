@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHELDON — Photography · 摄影作品集</title>
+  <meta name="description" content="Sheldon Photography Portfolio — Portrait, Street, Product & Night Photography in Malaysia." />
+
+  <!-- Google Fonts: Editorial Serif + Clean Bilingual Sans + Technical Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F4F0E8',      // Warm archival gallery photobook paper
+            linen: '#EAE3D7',      // Soft stone-linen secondary surface
+            ivory: '#FBF8F3',      // Elevated clean surface
+            ink: '#1B1917',        // Deep archival charcoal ink
+            stone: '#635C54',      // Crisp warm mineral gray
+            bronze: '#8C5E38',     // Vintage film bronze-amber
+            darkroom: '#161412',   // Darkroom orbit stage & lightbox backdrop
+            cream: '#F3ECE1',      // Darkroom warm text
+            amberfilm: '#C9A47E',  // Darkroom amber highlight
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Editable Site Configuration -->
+  <script src="config.js"></script>
+
+  <style>
+    :root {
+      --bg-paper: #F4F0E8;
+      --bg-linen: #EAE3D7;
+      --text-ink: #1B1917;
+      --accent-bronze: #8C5E38;
+      --text-stone: #635C54;
+    }
+
+    html, body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: "Inter", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(140, 94, 56, 0.22);
+      color: #1B1917;
+    }
+
+    /* Ultra-subtle Archival Paper & Film Grain Texture */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.032;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+    }
+
+    /* Architectural Editorial Vertical Guide Lines (Subtle Photobook Spine Grid) */
+    .editorial-grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+    }
+    .editorial-grid-inner {
+      width: 100%;
+      max-width: 80rem; /* matches max-w-7xl */
+      height: 100%;
+      border-left: 1px solid rgba(27, 25, 23, 0.055);
+      border-right: 1px solid rgba(27, 25, 23, 0.055);
+      background-image: linear-gradient(
+        to right,
+        transparent calc(33.333% - 0.5px),
+        rgba(27, 25, 23, 0.035) calc(33.333% - 0.5px),
+        rgba(27, 25, 23, 0.035) calc(33.333% + 0.5px),
+        transparent calc(33.333% + 0.5px),
+        transparent calc(66.666% - 0.5px),
+        rgba(27, 25, 23, 0.035) calc(66.666% - 0.5px),
+        rgba(27, 25, 23, 0.035) calc(66.666% + 0.5px),
+        transparent calc(66.666% + 0.5px)
+      );
+    }
+
+    /* Warm Gallery Ambient Wash */
+    .gallery-wash {
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 24%, rgba(140, 94, 56, 0.095) 0%, rgba(244, 240, 232, 0) 70%),
+        radial-gradient(ellipse 52% 40% at 85% 82%, rgba(140, 94, 56, 0.055) 0%, rgba(244, 240, 232, 0) 72%);
+    }
+
+    /* Darkroom Orbit Stage Spotlight */
+    .darkroom-stage-bg {
+      background:
+        radial-gradient(ellipse 64% 52% at 50% 48%, rgba(201, 164, 126, 0.13) 0%, rgba(22, 20, 18, 0) 72%),
+        linear-gradient(180deg, #1B1815 0%, #141210 55%, #181614 100%);
+    }
+
+    /* Viewfinder Crosshair Mark (+) */
+    .vf-cross {
+      width: 11px;
+      height: 11px;
+      position: relative;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .vf-cross::before,
+    .vf-cross::after {
+      content: '';
+      position: absolute;
+      background: currentColor;
+    }
+    .vf-cross::before { left: 5px; top: 0; width: 1px; height: 11px; }
+    .vf-cross::after  { top: 5px; left: 0; height: 1px; width: 11px; }
+
+    /* Pure Color Fidelity */
+    .gallery-photo {
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    /* Hero Giant Monograph Typography (Crowning visibly above & across carousel) */
+    .hero-giant-text {
+      font-size: clamp(3.9rem, 16.5vw, 15.8rem);
+      line-height: 0.86;
+      letter-spacing: 0.02em;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      background: linear-gradient(180deg, rgba(27, 25, 23, 0.20) 0%, rgba(140, 94, 56, 0.12) 62%, rgba(244, 240, 232, 0.02) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    /* Hero 3D Depth Stage */
+    .hero-stage {
+      perspective: 1450px;
+      transform-style: preserve-3d;
+    }
+    .hero-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transition:
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.58s ease,
+        filter 0.58s ease;
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+
+    /* Orbit 3D Ring Stage */
+    .orbit-stage {
+      perspective: 1600px;
+      transform-style: preserve-3d;
+      touch-action: pan-y;
+    }
+    .orbit-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transition:
+        transform 0.74s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.56s ease,
+        filter 0.56s ease;
+      will-change: transform, opacity;
+      transform-origin: center center;
+    }
+
+    /* Scroll Reveal Motion */
+    .reveal-block {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-block.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Clean Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F0E8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(140, 94, 56, 0.32);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(140, 94, 56, 0.58);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink relative min-h-screen">
+
+  <!-- Subtle Architectural Photobook Grid Hairlines -->
+  <div class="editorial-grid-bg" aria-hidden="true">
+    <div class="editorial-grid-inner"></div>
+  </div>
+
+  <!-- Ultra-subtle Archival Paper & Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- ====================================================================== -->
+  <!-- 1. STICKY MINIMAL NAVBAR + 2PX READING PROGRESS BAR                    -->
+  <!-- ====================================================================== -->
+  <header id="navbar" class="sticky top-0 z-40 bg-paper/85 backdrop-blur-md border-b border-ink/10 transition-colors duration-300">
+    <!-- Top Scroll Progress Line -->
+    <div class="h-[2px] w-full bg-transparent overflow-hidden">
+      <div id="scrollProgressBar" class="h-full bg-bronze transition-[width] duration-100 ease-out" style="width: 0%;"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Left: Brand Name + Subtitle -->
+      <a href="#top" class="group flex items-baseline gap-2.5 sm:gap-3.5 min-w-0">
+        <span id="navBrandName" class="font-serif text-lg sm:text-2xl tracking-[0.14em] uppercase text-ink group-hover:text-bronze transition-colors truncate">
+          SHELDON
+        </span>
+        <span class="hidden sm:inline-block w-1 h-1 rounded-full bg-bronze/75 self-center"></span>
+        <span id="navBrandSub" class="hidden sm:inline-block font-mono text-[11px] tracking-[0.18em] uppercase text-stone">
+          Photography
+        </span>
+      </a>
+
+      <!-- Right: Anchor Links + WhatsApp CTA -->
+      <nav class="flex items-center gap-4 sm:gap-8">
+        <a href="#gallery" class="text-xs sm:text-sm tracking-wide text-ink/80 hover:text-bronze transition-colors whitespace-nowrap">
+          <span>Gallery</span>
+          <span class="text-stone ml-1 text-[11px] sm:text-xs">作品</span>
+        </a>
+        <a href="#about" class="text-xs sm:text-sm tracking-wide text-ink/80 hover:text-bronze transition-colors whitespace-nowrap">
+          <span>About</span>
+          <span class="text-stone ml-1 text-[11px] sm:text-xs">关于</span>
+        </a>
+        <a id="navWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 rounded-full bg-ink text-paper font-medium text-xs sm:text-sm tracking-wide hover:bg-bronze transition-all duration-300 shadow-[0_6px_20px_rgba(27,25,23,0.14)] whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.45 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.88 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+          </svg>
+          <span id="navWhatsappLabel">WhatsApp</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- 2. HERO SECTION (ARCHITECTURAL TYPE + BORDERLESS DEPTH CAROUSEL)       -->
+  <!-- ====================================================================== -->
+  <section id="top" class="relative z-10 gallery-wash overflow-hidden pt-6 pb-10 sm:pt-9 sm:pb-14 min-h-[calc(100vh-4.5rem)] flex flex-col justify-between">
+    <!-- Top Technical Metadata with Viewfinder Crosshairs -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 flex items-center justify-between font-mono text-[10px] sm:text-[11px] tracking-[0.22em] uppercase text-stone">
+      <span id="heroTagLeft" class="flex items-center gap-2.5">
+        <span class="vf-cross text-bronze"></span>
+        <span>SHELDON · PHOTOGRAPHY</span>
+      </span>
+      <span id="heroTagRight" class="hidden sm:flex items-center gap-2.5">
+        <span>KUALA LUMPUR, MY</span>
+        <span class="vf-cross text-bronze"></span>
+      </span>
+    </div>
+
+    <!-- Center Stage: Giant Brand Title Crowning Visibly Above & Behind Carousel -->
+    <div class="relative flex-1 flex flex-col items-center justify-center my-2 sm:my-4">
+      <!-- Giant Monograph Title positioned higher so letters crown cleanly above the photo stack -->
+      <div class="absolute inset-x-0 top-1 sm:top-2 flex items-start justify-center overflow-hidden pointer-events-none select-none">
+        <h1 id="heroGiantTitle"
+            class="hero-giant-text font-serif font-semibold uppercase text-center px-4">
+          SHELDON
+        </h1>
+      </div>
+
+      <!-- Borderless 3D Depth Carousel Stage (shifted gently lower so giant title breathes above) -->
+      <div id="heroStage"
+           class="hero-stage relative w-full max-w-6xl mx-auto h-[375px] sm:h-[455px] md:h-[500px] mt-10 sm:mt-16 select-none cursor-grab active:cursor-grabbing"
+           aria-label="Featured Works Carousel">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+
+    <!-- Bottom Hero Control Dock -->
+    <div class="max-w-5xl w-full mx-auto px-4 sm:px-8 relative z-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-ink/10">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.18em] text-bronze uppercase mb-1">
+            <span id="heroCounter">01 / 05</span>
+            <span class="text-ink/25">·</span>
+            <span id="heroActiveFilm" class="text-stone">PORTRAIT · STUDIO</span>
+          </div>
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+            <h2 id="heroActiveTitleEn" class="font-serif text-xl sm:text-2xl text-ink tracking-wide">
+              Studio Portrait 01
+            </h2>
+            <span id="heroActiveTitleZh" class="text-xs sm:text-sm text-stone font-normal">
+              棚拍人像
+            </span>
+          </div>
+        </div>
+
+        <!-- Prev / Next Arrows + Scroll Cue -->
+        <div class="flex items-center gap-2.5 self-start sm:self-end">
+          <button id="heroPrevBtn" type="button" aria-label="Previous Featured Photo"
+                  class="w-10 h-10 rounded-full border border-ink/15 bg-ivory/85 text-ink hover:border-bronze hover:text-bronze flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+            </svg>
+          </button>
+          <button id="heroNextBtn" type="button" aria-label="Next Featured Photo"
+                  class="w-10 h-10 rounded-full border border-ink/15 bg-ivory/85 text-ink hover:border-bronze hover:text-bronze flex items-center justify-center transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+            </svg>
+          </button>
+          <a href="#gallery"
+             class="hidden md:inline-flex items-center gap-1.5 ml-3 font-mono text-[11px] tracking-[0.18em] uppercase text-stone hover:text-ink transition-colors">
+            <span>Gallery</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mini Thumbnails + Progress Track -->
+      <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div id="heroThumbStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <div class="flex flex-col sm:items-end gap-1.5 min-w-[200px]">
+          <div class="w-full sm:w-52 h-[2px] bg-ink/15 rounded-full overflow-hidden">
+            <div id="heroProgressBar" class="h-full bg-bronze transition-all duration-500 ease-out" style="width: 20%;"></div>
+          </div>
+          <p id="heroCaption" class="text-[11px] text-stone tracking-wide">
+            人像、街景、产品与夜拍。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Architectural Index Bar (Anchors Hero with Editorial Structure) -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-8 mt-8 pt-4 border-t border-ink/10 flex items-center justify-between font-mono text-[10px] tracking-[0.22em] uppercase text-stone/85">
+      <span id="heroTicker" class="truncate">PORTRAIT · STREET · PRODUCT · NIGHT &amp; LIVE · KUALA LUMPUR, MY</span>
+      <span class="hidden sm:inline shrink-0 ml-4">CLICK CENTER PHOTO TO ZOOM</span>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 3. PORTFOLIO GALLERY (DARKROOM ORBIT STAGE + BORDERLESS PAPER GRID)    -->
+  <!-- ====================================================================== -->
+  <section id="gallery" class="relative z-10 py-20 sm:py-28 border-t border-ink/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <!-- Section Heading & View Switcher -->
+      <div class="reveal-block flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div>
+          <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-bronze mb-2.5 flex items-center gap-2">
+            <span class="vf-cross text-bronze"></span>
+            <span>WORKS · 精选作品</span>
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl text-ink tracking-tight">
+            Gallery
+            <span class="font-sans font-light text-lg sm:text-2xl text-stone ml-2.5">作品集</span>
+          </h2>
+        </div>
+
+        <!-- Dual View Switcher: Orbit / Grid -->
+        <div class="inline-flex items-center p-1 rounded-full bg-linen border border-ink/10 self-start lg:self-end" role="tablist" aria-label="Gallery View Mode">
+          <button id="viewOrbitBtn" type="button" role="tab"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm transition-all duration-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-14 12 12)"/>
+              <circle cx="12" cy="12" r="2.2" fill="currentColor"/>
+            </svg>
+            <span>Orbit <span class="opacity-75 text-[11px]">轨道</span></span>
+          </button>
+          <button id="viewGridBtn" type="button" role="tab"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm transition-all duration-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <rect x="3.5" y="3.5" width="7" height="10" rx="1"/>
+              <rect x="13.5" y="3.5" width="7" height="6" rx="1"/>
+              <rect x="13.5" y="12" width="7" height="8.5" rx="1"/>
+              <rect x="3.5" y="16" width="7" height="4.5" rx="1"/>
+            </svg>
+            <span>Grid <span class="opacity-75 text-[11px]">网格</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilterBar" class="flex items-center gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-10 sm:mb-12">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- VIEW A: DARKROOM ORBIT 3D RING STAGE (RICH CONTRAST ANCHOR)      -->
+      <!-- ================================================================ -->
+      <div id="orbitViewContainer" class="relative hidden rounded-2xl darkroom-stage-bg text-cream px-4 sm:px-7 pt-5 pb-6 shadow-[0_30px_90px_rgba(27,25,23,0.18)]">
+        <!-- Stage Top Bar -->
+        <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-cream/55 mb-2 px-1">
+          <span class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberfilm"></span>
+            <span>DARKROOM STAGE · 3D ORBIT</span>
+          </span>
+          <span class="hidden sm:inline">DRAG OR CLICK · 拖拽或点击切换</span>
+        </div>
+
+        <!-- 3D Orbital Stage -->
+        <div id="orbitStage"
+             class="orbit-stage relative w-full h-[420px] sm:h-[505px] md:h-[545px] overflow-hidden select-none cursor-grab active:cursor-grabbing">
+          <!-- Subtle Warm Orbital Ellipses -->
+          <div class="absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-[940px] h-[215px] sm:h-[260px] rounded-[50%] border border-amberfilm/15 pointer-events-none"></div>
+          <div class="absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 w-[64%] max-w-[650px] h-[140px] sm:h-[175px] rounded-[50%] border border-dashed border-cream/10 pointer-events-none"></div>
+
+          <!-- Orbit Cards Mounted Here -->
+          <div id="orbitTrack" class="absolute inset-0"></div>
+
+          <!-- Floating Side Arrows -->
+          <button id="orbitPrevBtn" type="button" aria-label="Previous Photo in Orbit"
+                  class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-[60] w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-cream/20 bg-darkroom/75 backdrop-blur-md text-cream hover:border-amberfilm hover:text-amberfilm flex items-center justify-center transition-all">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+            </svg>
+          </button>
+          <button id="orbitNextBtn" type="button" aria-label="Next Photo in Orbit"
+                  class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-[60] w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-cream/20 bg-darkroom/75 backdrop-blur-md text-cream hover:border-amberfilm hover:text-amberfilm flex items-center justify-center transition-all">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Bottom Orbit Metadata & Clean Numeric Pagination (Darkroom Styling) -->
+        <div class="mt-4 pt-4 border-t border-cream/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-1">
+          <div>
+            <div class="font-mono text-[11px] tracking-[0.2em] uppercase text-amberfilm/90 mb-1">
+              <span id="orbitFilmStock">PORTRAIT · STUDIO</span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+              <h3 id="orbitTitleEn" class="font-serif text-xl sm:text-2xl text-cream">Studio Portrait 01</h3>
+              <span id="orbitTitleZh" class="text-xs sm:text-sm text-cream/65 font-light">棚拍人像</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <button id="orbitOpenLightboxBtn" type="button"
+                    class="inline-flex items-center gap-1.5 text-xs font-mono tracking-[0.16em] uppercase text-cream/70 hover:text-amberfilm transition-colors">
+              <span>Inspect 全屏</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
+              </svg>
+            </button>
+            <div class="h-4 w-px bg-cream/15"></div>
+            <div id="orbitPagination" class="font-mono text-sm tracking-[0.18em] text-cream">
+              01 <span class="text-cream/55">/ 14</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimalist Scrubber -->
+        <div id="orbitScrubber" class="mt-3 px-1 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" aria-label="Gallery Scrubber">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- VIEW B: BORDERLESS MASONRY GALLERY GRID                          -->
+      <!-- ================================================================ -->
+      <div id="gridViewContainer" class="hidden">
+        <div id="masonryGrid" class="columns-1 sm:columns-2 lg:columns-3 gap-7 sm:gap-9 space-y-9">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Empty Filter Fallback -->
+      <div id="galleryEmptyState" class="hidden py-20 text-center rounded-xl bg-linen/60">
+        <p class="font-serif text-xl text-ink mb-1">No works in this category yet.</p>
+        <p class="text-sm text-stone">当前分类暂无作品，可在页脚「内容管理」中添加。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 4. ABOUT PHOTOGRAPHER (BALANCED WITH SERVICES, GEAR & 3 STATS)         -->
+  <!-- ====================================================================== -->
+  <section id="about" class="relative z-10 py-20 sm:py-28 border-t border-ink/10 bg-linen/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="reveal-block grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+
+        <!-- Left: Sheldon's Uploaded Mirror Portrait (Clean & Borderless) -->
+        <div class="lg:col-span-5 max-w-md mx-auto lg:mx-0 w-full">
+          <div class="overflow-hidden rounded-md shadow-[0_24px_65px_rgba(27,25,23,0.16)] bg-linen">
+            <img id="aboutPortraitImg"
+                 src="images/about/sheldon-about.jpg"
+                 alt="Sheldon Portrait"
+                 decoding="async"
+                 class="w-full aspect-[4/5] object-cover gallery-photo hover:scale-[1.02]" />
+          </div>
+          <div class="mt-3.5 flex items-center justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-stone">
+            <span id="aboutPortraitCaption">SHELDON · KUALA LUMPUR, MY</span>
+            <span class="vf-cross text-bronze"></span>
+          </div>
+        </div>
+
+        <!-- Right: Direct Bio + What I Shoot (4 items) + Gear + 3 Stats -->
+        <div class="lg:col-span-7">
+          <p id="aboutEyebrow" class="font-mono text-[11px] tracking-[0.24em] uppercase text-bronze mb-3">
+            ABOUT · 关于我
+          </p>
+          <h2 id="aboutHeadingEn" class="font-serif text-3xl sm:text-5xl text-ink leading-[1.12] tracking-tight mb-2">
+            Hi, I’m Sheldon.
+          </h2>
+          <p id="aboutHeadingZh" class="text-sm sm:text-base text-bronze font-normal tracking-wide mb-6">
+            你好，我是 Sheldon。
+          </p>
+
+          <div class="space-y-2.5 text-sm sm:text-base leading-relaxed text-ink/85 font-normal max-w-xl">
+            <p id="aboutBioEn"></p>
+            <p id="aboutBioZh" class="text-stone text-sm"></p>
+          </div>
+
+          <!-- What I Shoot / 拍摄项目 (Fills visual balance & tells clients directly what you shoot) -->
+          <div class="mt-9 pt-7 border-t border-ink/10">
+            <p class="font-mono text-[10px] tracking-[0.22em] uppercase text-stone mb-4">
+              WHAT I SHOOT · 拍摄范围
+            </p>
+            <div id="aboutServicesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+              <!-- Rendered dynamically via JS -->
+            </div>
+          </div>
+
+          <!-- Gear Line -->
+          <div class="mt-7 pt-5 border-t border-ink/10 flex flex-wrap items-baseline justify-between gap-2 text-xs">
+            <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-stone">GEAR · 常用器材</span>
+            <span id="aboutGearText" class="font-mono text-[11px] text-ink/80 tracking-wide">
+              Sony Alpha · Fujifilm · Natural &amp; Studio Light
+            </span>
+          </div>
+
+          <!-- 3 Large Serif Stat Blocks -->
+          <div id="aboutStatsGrid" class="mt-8 pt-8 border-t border-ink/10 grid grid-cols-3 gap-4 sm:gap-8">
+            <!-- Rendered dynamically via JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- 5. HOW IT WORKS (3-STEP BOOKING) + CONTACT CTA & FOOTER                -->
+  <!-- ====================================================================== -->
+  <section id="contact" class="relative z-10 py-20 sm:py-28 border-t border-ink/10 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 70%, rgba(140,94,56,0.085) 0%, rgba(244,240,232,0) 65%);"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 relative z-10">
+      <!-- Minimalist 3-Step Booking Strip (Zero Pricing Tables) -->
+      <div class="reveal-block pb-16 sm:pb-20 mb-16 sm:mb-20 border-b border-ink/10">
+        <div class="flex items-center justify-between mb-8">
+          <p class="font-mono text-[11px] tracking-[0.24em] uppercase text-bronze">
+            HOW IT WORKS · 预约流程
+          </p>
+          <span class="vf-cross text-bronze"></span>
+        </div>
+        <div id="bookingProcessGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Direct Conversion CTA -->
+      <div class="reveal-block max-w-3xl mx-auto text-center">
+        <p id="ctaEyebrow" class="font-mono text-[11px] tracking-[0.26em] uppercase text-bronze mb-4">
+          CONTACT · 预约联系
+        </p>
+        <h2 id="ctaHeadingEn" class="font-serif text-3xl sm:text-5xl md:text-6xl text-ink leading-[1.12] tracking-tight mb-5">
+          Need a photographer? Let’s talk.
+        </h2>
+        <p id="ctaHeadingZh" class="text-sm sm:text-base text-stone font-normal leading-relaxed max-w-lg mx-auto mb-9">
+          需要拍人像、街景、产品或活动，直接发消息给我看档期。
+        </p>
+
+        <!-- Primary WhatsApp Button -->
+        <a id="ctaWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+           class="group inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 rounded-full bg-ink text-paper font-medium text-sm sm:text-base tracking-wide hover:bg-bronze transition-all duration-300 shadow-[0_12px_36px_rgba(27,25,23,0.18)]">
+          <svg class="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.45 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.88 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+          </svg>
+          <span id="ctaBtnText">WhatsApp · 直接联系</span>
+        </a>
+
+        <!-- Direct Contact Icons (Phone · Email · Instagram · Behance) -->
+        <div class="mt-8 flex items-center justify-center gap-3.5">
+          <!-- Phone / WhatsApp Icon -->
+          <a id="contactPhoneLink" href="#" target="_blank" rel="noopener noreferrer"
+             aria-label="WhatsApp +60 11-6102 1138" title="+60 11-6102 1138"
+             class="group relative w-11 h-11 rounded-full border border-ink/15 bg-ivory/85 text-ink hover:bg-ink hover:text-paper hover:border-ink flex items-center justify-center transition-all duration-300 shadow-sm">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"/>
+            </svg>
+            <span id="contactPhoneTip" class="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-ink text-paper font-mono text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md">
+              +60 11-6102 1138
+            </span>
+          </a>
+
+          <!-- Email Icon -->
+          <a id="contactEmailLink" href="mailto:xiaokweel@gmail.com"
+             aria-label="Email xiaokweel@gmail.com" title="xiaokweel@gmail.com"
+             class="group relative w-11 h-11 rounded-full border border-ink/15 bg-ivory/85 text-ink hover:bg-ink hover:text-paper hover:border-ink flex items-center justify-center transition-all duration-300 shadow-sm">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"/>
+            </svg>
+            <span id="contactEmailTip" class="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-ink text-paper font-mono text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md">
+              xiaokweel@gmail.com
+            </span>
+          </a>
+
+          <!-- Instagram Icon -->
+          <a id="contactIgLink" href="#" target="_blank" rel="noopener noreferrer"
+             aria-label="Instagram @xiao_odennn" title="@xiao_odennn"
+             class="group relative w-11 h-11 rounded-full border border-ink/15 bg-ivory/85 text-ink hover:bg-ink hover:text-paper hover:border-ink flex items-center justify-center transition-all duration-300 shadow-sm">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            <span id="contactIgTip" class="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-ink text-paper font-mono text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md">
+              @xiao_odennn
+            </span>
+          </a>
+
+          <!-- Behance Icon -->
+          <a id="contactBehanceLink" href="#" target="_blank" rel="noopener noreferrer"
+             aria-label="Behance Portfolio" title="Behance"
+             class="group relative w-11 h-11 rounded-full border border-ink/15 bg-ivory/85 text-ink hover:bg-ink hover:text-paper hover:border-ink flex items-center justify-center transition-all duration-300 shadow-sm">
+            <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8.84 10.89c1.22-.46 1.84-1.36 1.84-2.58 0-2.06-1.56-3.16-4.14-3.16H1.5v13.7h5.35c2.77 0 4.5-1.34 4.5-3.82 0-1.69-.82-2.92-2.51-3.36v-.78ZM4.26 7.45h2.1c1.05 0 1.66.44 1.66 1.32 0 .93-.64 1.36-1.74 1.36H4.26V7.45Zm2.34 9.08H4.26v-3.22h2.32c1.29 0 1.98.54 1.98 1.62 0 1.11-.69 1.6-1.96 1.6ZM14.66 6.72h5.36V8.5h-5.36V6.72Zm2.72 2.95c-2.96 0-4.96 2.13-4.96 5.18 0 3.1 1.94 5.04 5.04 5.04 2.24 0 3.85-1.01 4.53-2.92h-2.54c-.33.66-1.01 1.03-1.91 1.03-1.37 0-2.26-.82-2.38-2.34h7.08c.05-.34.08-.72.08-1.12 0-2.97-1.92-4.87-4.94-4.87Zm-2.18 4.18c.18-1.32.98-2.16 2.18-2.16 1.24 0 2.02.83 2.14 2.16H15.2Z"/>
+            </svg>
+            <span class="pointer-events-none absolute -bottom-9 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-full bg-ink text-paper font-mono text-[10px] whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md">
+              Behance
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer with Discreet Content Manager Trigger -->
+  <footer id="siteFooter" class="relative z-10 border-t border-ink/10 py-8 sm:py-10 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone">
+      <div class="flex items-center gap-3 font-mono tracking-[0.14em] uppercase whitespace-nowrap">
+        <span id="footerBrand" class="text-ink shrink-0">SHELDON</span>
+        <span class="text-ink/25">·</span>
+        <span id="footerCopyright" class="truncate">© 2026 SHELDON PHOTOGRAPHY.</span>
+      </div>
+
+      <div class="flex items-center gap-4 sm:gap-5 shrink-0">
+        <a id="footerEmail" href="mailto:xiaokweel@gmail.com"
+           class="hidden md:inline font-mono text-[10px] tracking-[0.16em] text-stone hover:text-bronze transition-colors whitespace-nowrap">
+          xiaokweel@gmail.com
+        </a>
+        <a id="footerInstagram" href="#" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline font-mono text-[10px] tracking-[0.18em] uppercase text-stone hover:text-bronze transition-colors whitespace-nowrap">
+          Instagram
+        </a>
+        <a id="footerBehance" href="#" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline font-mono text-[10px] tracking-[0.18em] uppercase text-stone hover:text-bronze transition-colors whitespace-nowrap">
+          Behance
+        </a>
+        <button id="openEditorBtn" type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-ink/15 text-[11px] text-stone hover:text-bronze hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"/>
+          </svg>
+          <span>Edit Content / 内容管理</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================== -->
+  <!-- FLOATING WHATSAPP BUTTON (REVEALS AFTER HERO & LIFTS CLEAR OF FOOTER)  -->
+  <!-- ====================================================================== -->
+  <a id="floatingWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer"
+     aria-label="Contact via WhatsApp"
+     class="group fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-ink text-paper hover:bg-bronze shadow-[0_8px_28px_rgba(27,25,23,0.24)] flex items-center justify-center transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+    <span class="pointer-events-none absolute right-14 px-3 py-1.5 rounded-full bg-ink text-[11px] text-paper whitespace-nowrap opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 shadow-lg">
+      WhatsApp 联系
+    </span>
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.45 18.3h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.88 9.87Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
+    </svg>
+  </a>
+
+  <!-- ====================================================================== -->
+  <!-- 6. FULLSCREEN LIGHTBOX MODAL (DARKROOM PROJECTION)                     -->
+  <!-- ====================================================================== -->
+  <div id="lightboxModal"
+       class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300 bg-darkroom/[0.97] backdrop-blur-lg text-cream flex flex-col justify-between"
+       role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+
+    <div class="flex items-center justify-between px-4 sm:px-8 py-4 sm:py-5 border-b border-cream/10">
+      <div class="flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase">
+        <span id="lbCounter" class="text-amberfilm">01 / 14</span>
+        <span class="text-cream/25">·</span>
+        <span id="lbFilm" class="text-cream/65 hidden sm:inline">PORTRAIT · STUDIO</span>
+      </div>
+      <button id="lbCloseBtn" type="button"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cream/20 text-xs font-mono tracking-[0.14em] uppercase text-cream/85 hover:border-amberfilm hover:text-amberfilm transition-colors">
+        <span>ESC</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="lbStage" class="relative flex-1 flex items-center justify-center px-4 sm:px-16 py-4 overflow-hidden select-none">
+      <button id="lbPrevBtn" type="button" aria-label="Previous Image"
+              class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-cream/20 bg-darkroom/75 text-cream hover:border-amberfilm hover:text-amberfilm flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+        </svg>
+      </button>
+
+      <img id="lbImage" src="" alt=""
+           class="max-h-[76vh] max-w-[90vw] sm:max-w-[82vw] object-contain rounded-sm shadow-[0_28px_90px_rgba(0,0,0,0.9)] transition-opacity duration-300" />
+
+      <button id="lbNextBtn" type="button" aria-label="Next Image"
+              class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-cream/20 bg-darkroom/75 text-cream hover:border-amberfilm hover:text-amberfilm flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-4 sm:px-8 py-4 sm:py-5 border-t border-cream/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <h3 id="lbTitleEn" class="font-serif text-lg sm:text-2xl text-cream"></h3>
+        <span id="lbTitleZh" class="text-xs sm:text-sm text-cream/65 font-light"></span>
+      </div>
+      <div class="flex items-center gap-3 text-xs font-mono tracking-wider text-cream/65">
+        <span id="lbCategory" class="px-2.5 py-0.5 rounded-full border border-amberfilm/40 text-amberfilm uppercase text-[10px]"></span>
+        <span id="lbLocation"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- 7. LIVE STUDIO CMS DRAWER (EDIT CONTENT / 内容管理)                     -->
+  <!-- ====================================================================== -->
+  <div id="editorBackdrop" class="fixed inset-0 z-50 hidden bg-ink/45 backdrop-blur-sm transition-opacity duration-300 opacity-0"></div>
+  <aside id="editorDrawer"
+         aria-hidden="true"
+         class="fixed top-0 right-0 z-50 h-full w-full max-w-xl bg-ivory border-l border-ink/15 shadow-2xl transform translate-x-full invisible transition-transform duration-300 flex flex-col text-ink"
+         aria-label="Content Manager Drawer">
+
+    <div class="px-5 sm:px-6 py-4 border-b border-ink/10 flex items-center justify-between">
+      <div>
+        <p class="font-mono text-[10px] tracking-[0.2em] uppercase text-bronze">LIVE STUDIO CMS</p>
+        <h3 class="font-serif text-xl text-ink">Edit Content <span class="font-sans text-sm text-stone font-light">/ 内容管理</span></h3>
+      </div>
+      <button id="closeEditorBtn" type="button" aria-label="Close Content Manager"
+              class="w-9 h-9 rounded-full border border-ink/15 text-ink/80 hover:text-bronze hover:border-bronze flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="px-5 sm:px-6 pt-3 pb-2 border-b border-ink/10 flex items-center gap-2">
+      <button id="tabProfileBtn" type="button"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors bg-ink text-paper">
+        Brand &amp; Info 品牌与简介
+      </button>
+      <button id="tabWorksBtn" type="button"
+              class="px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors text-stone hover:text-ink">
+        Gallery Works 作品管理 (<span id="editorWorksCount">14</span>)
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-6">
+      <div id="editorProfilePane" class="space-y-5">
+        <div class="p-3.5 rounded-lg bg-linen/80 border border-bronze/25 text-xs text-ink/80 leading-relaxed">
+          所有修改会实时预览并自动保存在本地浏览器 (<code class="font-mono text-bronze">localStorage</code>)。完成后点击底部「一键导出 config.js」覆盖原文件即可上线。
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">Brand &amp; Hero 品牌与首屏</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block">
+              <span class="text-[11px] text-stone">Brand Name 品牌名</span>
+              <input data-bind="brand.name" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-bronze" />
+            </label>
+            <label class="block">
+              <span class="text-[11px] text-stone">Subtitle 副标题</span>
+              <input data-bind="brand.subtitle" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-bronze" />
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block">
+              <span class="text-[11px] text-stone">Hero Giant Text 首屏巨字</span>
+              <input data-bind="brand.heroTitle" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-bronze" />
+            </label>
+            <label class="block">
+              <span class="text-[11px] text-stone">Hero Tag 顶部字</span>
+              <input data-bind="brand.heroTagLeft" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-bronze" />
+            </label>
+          </div>
+          <label class="block">
+            <span class="text-[11px] text-stone">Hero Caption 首屏中文短句</span>
+            <input data-bind="brand.heroCaptionZh" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-bronze" />
+          </label>
+        </div>
+
+        <div class="space-y-3 pt-2 border-t border-ink/10">
+          <h4 class="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">Contact 联系方式</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block">
+              <span class="text-[11px] text-stone">WhatsApp (含区号纯数字)</span>
+              <input data-bind="whatsapp.phone" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm font-mono text-ink focus:outline-none focus:border-bronze" />
+            </label>
+            <label class="block">
+              <span class="text-[11px] text-stone">Email 联系邮箱</span>
+              <input data-bind="socials.email" type="email" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm font-mono text-ink focus:outline-none focus:border-bronze" />
+            </label>
+          </div>
+          <label class="block">
+            <span class="text-[11px] text-stone">WhatsApp Preset Message 预设询价文案</span>
+            <textarea data-bind="whatsapp.presetMessage" rows="2" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-bronze"></textarea>
+          </label>
+        </div>
+
+        <div class="space-y-3 pt-2 border-t border-ink/10">
+          <h4 class="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">About 关于我</h4>
+          <label class="block">
+            <span class="text-[11px] text-stone">Portrait URL (支持 images/xxx.jpg)</span>
+            <input data-bind="about.portraitUrl" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-xs font-mono text-ink focus:outline-none focus:border-bronze" />
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block">
+              <span class="text-[11px] text-stone">Heading (EN)</span>
+              <input data-bind="about.headingEn" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-bronze" />
+            </label>
+            <label class="block">
+              <span class="text-[11px] text-stone">Heading (中文)</span>
+              <input data-bind="about.headingZh" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-bronze" />
+            </label>
+          </div>
+          <label class="block">
+            <span class="text-[11px] text-stone">Gear 常用器材</span>
+            <input data-bind="about.gear" type="text" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-xs font-mono text-ink focus:outline-none focus:border-bronze" />
+          </label>
+          <label class="block">
+            <span class="text-[11px] text-stone">Bio (EN)</span>
+            <textarea data-bind="about.bioEn" rows="3" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-xs leading-relaxed text-ink focus:outline-none focus:border-bronze"></textarea>
+          </label>
+          <label class="block">
+            <span class="text-[11px] text-stone">Bio (中文简介)</span>
+            <textarea data-bind="about.bioZh" rows="2" class="mt-1 w-full bg-paper border border-ink/15 rounded-lg px-3 py-2 text-xs leading-relaxed text-ink focus:outline-none focus:border-bronze"></textarea>
+          </label>
+        </div>
+
+        <div class="space-y-3 pt-2 border-t border-ink/10">
+          <h4 class="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">3 Key Stats 数据展示</h4>
+          <div id="editorStatsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <div id="editorWorksPane" class="hidden space-y-5">
+        <form id="addWorkForm" class="p-4 rounded-xl bg-paper border border-bronze/30 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-mono text-[11px] tracking-[0.18em] uppercase text-bronze">+ Add New Work 新增作品</h4>
+            <span class="text-[10px] text-stone">支持外链或 images/xxx.jpg</span>
+          </div>
+          <input id="newWorkUrl" type="text" required placeholder="图片路径或链接 (如 images/portrait/new-01.jpg)"
+                 class="w-full bg-ivory border border-ink/15 rounded-lg px-3 py-2 text-xs font-mono text-ink focus:outline-none focus:border-bronze" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="newWorkTitleEn" type="text" required placeholder="English Title"
+                   class="bg-ivory border border-ink/15 rounded-lg px-3 py-2 text-xs text-ink focus:outline-none focus:border-bronze" />
+            <input id="newWorkTitleZh" type="text" required placeholder="中文标题"
+                   class="bg-ivory border border-ink/15 rounded-lg px-3 py-2 text-xs text-ink focus:outline-none focus:border-bronze" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="newWorkCategory"
+                    class="bg-ivory border border-ink/15 rounded-lg px-3 py-2 text-xs text-ink focus:outline-none focus:border-bronze">
+            </select>
+            <input id="newWorkFilm" type="text" placeholder="标签 (如 PORTRAIT · STUDIO)" value="35MM · PHOTO"
+                   class="bg-ivory border border-ink/15 rounded-lg px-3 py-2 text-xs font-mono text-ink focus:outline-none focus:border-bronze" />
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2 text-xs text-ink/85 cursor-pointer">
+              <input id="newWorkFeatured" type="checkbox" class="accent-[#8C5E38]" />
+              <span>加入首屏轮播 (Hero)</span>
+            </label>
+            <button type="submit"
+                    class="px-4 py-1.5 rounded-full bg-ink text-paper text-xs font-medium hover:bg-bronze transition-colors">
+              Add 添加
+            </button>
+          </div>
+        </form>
+
+        <div id="editorWorksList" class="space-y-3"></div>
+      </div>
+    </div>
+
+    <div class="px-5 sm:px-6 py-4 border-t border-ink/10 bg-paper flex items-center justify-between gap-3">
+      <button id="resetConfigBtn" type="button"
+              class="px-3.5 py-2 rounded-lg border border-ink/15 text-xs text-stone hover:text-red-700 hover:border-red-400/60 transition-colors">
+        Reset 恢复默认
+      </button>
+      <button id="exportConfigBtn" type="button"
+              class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-ink text-paper font-medium text-xs sm:text-sm hover:bg-bronze transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+        </svg>
+        <span>一键导出 config.js</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+       class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-300 px-4 py-2.5 rounded-full bg-ink text-xs text-paper shadow-2xl">
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- APPLICATION JAVASCRIPT (VANILLA JS, ZERO BUILD)                        -->
+  <!-- ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'sheldon_portfolio_config_v1';
+
+      const FALLBACK_CONFIG = {
+        brand: {
+          name: 'SHELDON',
+          subtitle: 'Photography',
+          subtitleZh: '摄影作品集',
+          heroTitle: 'SHELDON',
+          heroTagLeft: 'SHELDON · PHOTOGRAPHY',
+          heroTagRight: 'KUALA LUMPUR, MY',
+          heroCaptionEn: 'Portrait, street, product & night photography.',
+          heroCaptionZh: '人像、街景、产品与夜拍。',
+          heroTicker: 'PORTRAIT · STREET · PRODUCT · NIGHT & LIVE · KUALA LUMPUR, MY',
+          copyright: '© 2026 SHELDON PHOTOGRAPHY.'
+        },
+        whatsapp: {
+          phone: '601161021138',
+          displayPhone: '+60 11-6102 1138',
+          presetMessage: 'Hi Sheldon, I saw your photography portfolio and would like to ask about booking a shoot.',
+          navButtonLabel: 'WhatsApp',
+          ctaEyebrow: 'CONTACT · 预约联系',
+          ctaHeadingEn: 'Need a photographer? Let’s talk.',
+          ctaHeadingZh: '需要拍人像、街景、产品或活动，直接发消息给我看档期。',
+          ctaButtonEn: 'WhatsApp',
+          ctaButtonZh: '直接联系'
+        },
+        socials: {
+          email: 'xiaokweel@gmail.com',
+          instagram: 'https://www.instagram.com/xiao_odennn/',
+          instagramHandle: '@xiao_odennn',
+          behance: 'https://www.behance.net/xiaokweelee'
+        },
+        about: {
+          eyebrow: 'ABOUT · 关于我',
+          headingEn: 'Hi, I’m Sheldon.',
+          headingZh: '你好，我是 Sheldon。',
+          portraitUrl: 'images/about/sheldon-about.jpg',
+          portraitCaption: 'SHELDON · KUALA LUMPUR, MY',
+          bioEn: 'I’m a photographer based in Malaysia. I shoot portraits, street scenes, product still life, and live events.',
+          bioZh: '马来西亚摄影师，主要拍人像、街景、产品静物和现场活动。',
+          services: [],
+          gear: 'Sony Alpha · Fujifilm · Natural & Studio Light',
+          stats: []
+        },
+        process: [],
+        categories: [
+          { id: 'all', labelEn: 'All', labelZh: '全部' },
+          { id: 'portrait', labelEn: 'Portrait', labelZh: '人像' },
+          { id: 'street', labelEn: 'Street', labelZh: '街景' },
+          { id: 'still-life', labelEn: 'Product', labelZh: '产品与静物' },
+          { id: 'live-night', labelEn: 'Night & Live', labelZh: '夜拍与现场' }
+        ],
+        works: []
+      };
+
+      const BASE_CONFIG = window.SITE_CONFIG
+        ? JSON.parse(JSON.stringify(window.SITE_CONFIG))
+        : JSON.parse(JSON.stringify(FALLBACK_CONFIG));
+
+      function loadConfig() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.brand && Array.isArray(parsed.works)) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.warn('Could not read saved config from localStorage:', err);
+        }
+        return JSON.parse(JSON.stringify(BASE_CONFIG));
+      }
+
+      function saveConfig() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.config));
+        } catch (err) {
+          console.warn('Could not save config to localStorage:', err);
+        }
+      }
+
+      const isMobileStart = window.innerWidth < 768;
+      const state = {
+        config: loadConfig(),
+        heroIndex: 0,
+        activeCategory: 'all',
+        galleryView: isMobileStart ? 'grid' : 'orbit',
+        orbitIndex: 0,
+        lightbox: {
+          open: false,
+          items: [],
+          index: 0
+        },
+        editorOpen: false,
+        editorTab: 'profile'
+      };
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function buildWhatsappUrl() {
+        const phone = String(state.config.whatsapp.phone || '').replace(/[^\d]/g, '') || '601161021138';
+        const msg = encodeURIComponent(state.config.whatsapp.presetMessage || '');
+        return `https://wa.me/${phone}?text=${msg}`;
+      }
+
+      function getHeroWorks() {
+        const featured = state.config.works.filter(w => w.featured);
+        return featured.length > 0 ? featured : state.config.works.slice(0, 5);
+      }
+
+      function getFilteredWorks() {
+        if (state.activeCategory === 'all') return state.config.works;
+        return state.config.works.filter(w => w.category === state.activeCategory);
+      }
+
+      function getCategoryLabel(catId) {
+        const found = (state.config.categories || []).find(c => c.id === catId);
+        return found ? `${found.labelEn} ${found.labelZh}` : catId;
+      }
+
+      function applyNaturalCardSize(img, mode) {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        const ratio = img.naturalWidth / img.naturalHeight;
+        const base = 'block object-cover gallery-photo pointer-events-none transition-all duration-300';
+
+        if (mode === 'hero') {
+          if (ratio > 1.18) {
+            img.className = `hero-img ${base} w-[285px] h-[196px] sm:w-[385px] sm:h-[264px] md:w-[440px] md:h-[298px]`;
+          } else if (ratio >= 0.88) {
+            img.className = `hero-img ${base} w-[245px] h-[245px] sm:w-[325px] sm:h-[325px] md:w-[360px] md:h-[360px]`;
+          } else {
+            img.className = `hero-img ${base} w-[228px] h-[325px] sm:w-[282px] sm:h-[404px] md:w-[310px] md:h-[440px]`;
+          }
+        } else {
+          if (ratio > 1.18) {
+            img.className = `orbit-img ${base} w-[260px] h-[178px] sm:w-[340px] sm:h-[232px] md:w-[390px] md:h-[264px]`;
+          } else if (ratio >= 0.88) {
+            img.className = `orbit-img ${base} w-[230px] h-[230px] sm:w-[290px] sm:h-[290px] md:w-[320px] md:h-[320px]`;
+          } else {
+            img.className = `orbit-img ${base} w-[208px] h-[296px] sm:w-[248px] sm:h-[354px] md:w-[270px] md:h-[386px]`;
+          }
+        }
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-3');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-3');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      // ======================================================================
+      // RENDER: BRAND, ABOUT, SERVICES, PROCESS, CONTACT & FOOTER
+      // ======================================================================
+      function renderStaticContent() {
+        const { brand, whatsapp, about, process } = state.config;
+        const socials = state.config.socials || {};
+        document.title = `${brand.name} — ${brand.subtitle} · 摄影作品集`;
+
+        document.getElementById('navBrandName').textContent = brand.name;
+        document.getElementById('navBrandSub').textContent = brand.subtitle;
+        document.getElementById('navWhatsappLabel').textContent = whatsapp.navButtonLabel || 'WhatsApp';
+
+        document.getElementById('heroGiantTitle').textContent = brand.heroTitle || brand.name;
+        document.getElementById('heroTagLeft').innerHTML = `<span class="vf-cross text-bronze"></span><span>${escapeHtml(brand.heroTagLeft)}</span>`;
+        document.getElementById('heroTagRight').innerHTML = `<span>${escapeHtml(brand.heroTagRight || '')}</span><span class="vf-cross text-bronze"></span>`;
+        document.getElementById('heroCaption').textContent = brand.heroCaptionZh || brand.heroCaptionEn || '';
+        document.getElementById('heroTicker').textContent = brand.heroTicker || '';
+
+        const waUrl = buildWhatsappUrl();
+        document.getElementById('navWhatsappBtn').href = waUrl;
+        document.getElementById('ctaWhatsappBtn').href = waUrl;
+        document.getElementById('floatingWhatsappBtn').href = waUrl;
+
+        // About
+        document.getElementById('aboutEyebrow').textContent = about.eyebrow;
+        document.getElementById('aboutHeadingEn').textContent = about.headingEn;
+        document.getElementById('aboutHeadingZh').textContent = about.headingZh;
+        document.getElementById('aboutBioEn').textContent = about.bioEn;
+        document.getElementById('aboutBioZh').textContent = about.bioZh;
+        document.getElementById('aboutPortraitImg').src = about.portraitUrl;
+        document.getElementById('aboutPortraitCaption').textContent = about.portraitCaption || `${brand.name} · KUALA LUMPUR, MY`;
+        document.getElementById('aboutGearText').textContent = about.gear || '';
+
+        // Services (What I Shoot)
+        const servicesEl = document.getElementById('aboutServicesGrid');
+        servicesEl.innerHTML = (about.services || []).map(svc => `
+          <div class="flex items-baseline gap-3">
+            <span class="font-mono text-[11px] text-bronze shrink-0">${escapeHtml(svc.no)}</span>
+            <div class="min-w-0">
+              <div class="text-sm text-ink font-medium">
+                <span>${escapeHtml(svc.titleEn)}</span>
+                <span class="text-stone font-normal ml-1.5 text-xs">${escapeHtml(svc.titleZh)}</span>
+              </div>
+              <p class="text-xs text-stone mt-0.5">${escapeHtml(svc.desc)}</p>
+            </div>
+          </div>
+        `).join('');
+
+        // Stats
+        const statsEl = document.getElementById('aboutStatsGrid');
+        statsEl.innerHTML = (about.stats || []).map(stat => `
+          <div class="group">
+            <div class="font-serif text-3xl sm:text-5xl text-ink tracking-tight group-hover:text-bronze transition-colors">
+              ${escapeHtml(stat.value)}
+            </div>
+            <div class="mt-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-bronze">
+              ${escapeHtml(stat.labelEn)}
+            </div>
+            <div class="text-xs text-stone mt-0.5">
+              ${escapeHtml(stat.labelZh)}
+            </div>
+          </div>
+        `).join('');
+
+        // 3-Step Booking Process
+        const procEl = document.getElementById('bookingProcessGrid');
+        procEl.innerHTML = (process || []).map(step => `
+          <div class="space-y-2">
+            <div class="flex items-center gap-2.5 font-mono text-xs text-bronze">
+              <span>${escapeHtml(step.step)}</span>
+              <span class="flex-1 h-px bg-ink/15"></span>
+            </div>
+            <h3 class="font-serif text-xl text-ink pt-1">
+              ${escapeHtml(step.titleEn)}
+              <span class="font-sans text-xs text-stone font-normal ml-2">${escapeHtml(step.titleZh)}</span>
+            </h3>
+            <p class="text-xs sm:text-sm text-ink/75 leading-relaxed">${escapeHtml(step.descEn)}</p>
+            <p class="text-xs text-stone">${escapeHtml(step.descZh)}</p>
+          </div>
+        `).join('');
+
+        // Contact & Footer
+        document.getElementById('ctaEyebrow').textContent = whatsapp.ctaEyebrow;
+        document.getElementById('ctaHeadingEn').textContent = whatsapp.ctaHeadingEn;
+        document.getElementById('ctaHeadingZh').textContent = whatsapp.ctaHeadingZh;
+        document.getElementById('ctaBtnText').textContent = `${whatsapp.ctaButtonEn} · ${whatsapp.ctaButtonZh}`;
+        document.getElementById('footerBrand').textContent = brand.name;
+        document.getElementById('footerCopyright').textContent = brand.copyright;
+
+        const phoneLink = document.getElementById('contactPhoneLink');
+        const phoneTip = document.getElementById('contactPhoneTip');
+        const displayPhone = whatsapp.displayPhone || `+${whatsapp.phone}`;
+        if (phoneLink) {
+          phoneLink.href = waUrl;
+          phoneLink.title = displayPhone;
+          phoneLink.setAttribute('aria-label', `WhatsApp ${displayPhone}`);
+        }
+        if (phoneTip) phoneTip.textContent = displayPhone;
+
+        const email = socials.email || '';
+        const emailLink = document.getElementById('contactEmailLink');
+        const emailTip = document.getElementById('contactEmailTip');
+        const footerEmail = document.getElementById('footerEmail');
+        if (emailLink) {
+          emailLink.href = `mailto:${email}`;
+          emailLink.title = email;
+          emailLink.setAttribute('aria-label', `Email ${email}`);
+          emailLink.classList.toggle('hidden', !email);
+        }
+        if (emailTip) emailTip.textContent = email;
+        if (footerEmail) {
+          footerEmail.href = `mailto:${email}`;
+          footerEmail.textContent = email;
+          footerEmail.classList.toggle('!hidden', !email);
+        }
+
+        const igLink = document.getElementById('contactIgLink');
+        const igTip = document.getElementById('contactIgTip');
+        const footerIg = document.getElementById('footerInstagram');
+        if (igLink) {
+          igLink.href = socials.instagram || '#';
+          igLink.title = socials.instagramHandle || 'Instagram';
+          igLink.setAttribute('aria-label', `Instagram ${socials.instagramHandle || ''}`.trim());
+          igLink.classList.toggle('hidden', !socials.instagram);
+        }
+        if (igTip) igTip.textContent = socials.instagramHandle || 'Instagram';
+        if (footerIg) {
+          footerIg.href = socials.instagram || '#';
+          footerIg.classList.toggle('!hidden', !socials.instagram);
+        }
+
+        const bhLink = document.getElementById('contactBehanceLink');
+        const footerBh = document.getElementById('footerBehance');
+        if (bhLink) {
+          bhLink.href = socials.behance || '#';
+          bhLink.classList.toggle('hidden', !socials.behance);
+        }
+        if (footerBh) {
+          footerBh.href = socials.behance || '#';
+          footerBh.classList.toggle('!hidden', !socials.behance);
+        }
+      }
+
+      // ======================================================================
+      // RENDER: HERO BORDERLESS DEPTH CAROUSEL
+      // ======================================================================
+      function buildHeroStage() {
+        const items = getHeroWorks();
+        const stage = document.getElementById('heroStage');
+        const strip = document.getElementById('heroThumbStrip');
+
+        if (!items.length) {
+          stage.innerHTML = '<div class="h-full flex items-center justify-center text-stone text-sm">No featured works configured.</div>';
+          strip.innerHTML = '';
+          return;
+        }
+
+        if (state.heroIndex >= items.length) state.heroIndex = 0;
+
+        stage.innerHTML = items.map((item, idx) => `
+          <div class="hero-card group cursor-pointer" data-hero-idx="${idx}">
+            <div class="relative overflow-hidden rounded-md bg-linen shadow-[0_24px_65px_rgba(27,25,23,0.22)]">
+              <img src="${escapeHtml(item.url)}"
+                   alt="${escapeHtml(item.titleEn)}"
+                   draggable="false"
+                   decoding="async"
+                   class="hero-img block w-[228px] h-[325px] sm:w-[282px] sm:h-[404px] md:w-[310px] md:h-[440px] object-cover gallery-photo pointer-events-none" />
+            </div>
+          </div>
+        `).join('');
+
+        stage.querySelectorAll('.hero-img').forEach(img => {
+          const onReady = () => applyNaturalCardSize(img, 'hero');
+          if (img.complete && img.naturalWidth) onReady();
+          else img.addEventListener('load', onReady, { once: true });
+        });
+
+        strip.innerHTML = items.map((item, idx) => `
+          <button type="button" data-hero-thumb="${idx}" aria-label="Show work ${idx + 1}"
+                  class="relative w-12 h-9 sm:w-14 sm:h-10 rounded-sm overflow-hidden transition-all duration-300 shrink-0 focus:outline-none">
+            <img src="${escapeHtml(item.url)}" alt="" class="w-full h-full object-cover" decoding="async" />
+          </button>
+        `).join('');
+
+        stage.querySelectorAll('[data-hero-idx]').forEach(card => {
+          card.addEventListener('click', () => {
+            const idx = Number(card.getAttribute('data-hero-idx'));
+            if (idx === state.heroIndex) {
+              openLightbox(items, idx);
+            } else {
+              state.heroIndex = idx;
+              updateHeroPositions();
+            }
+          });
+        });
+
+        strip.querySelectorAll('[data-hero-thumb]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.heroIndex = Number(btn.getAttribute('data-hero-thumb'));
+            updateHeroPositions();
+          });
+        });
+
+        updateHeroPositions();
+      }
+
+      function updateHeroPositions() {
+        const items = getHeroWorks();
+        if (!items.length) return;
+        const n = items.length;
+        const vw = window.innerWidth;
+        const spreadX = vw < 640 ? 150 : vw < 1024 ? 230 : 288;
+
+        document.querySelectorAll('#heroStage .hero-card').forEach(card => {
+          const idx = Number(card.getAttribute('data-hero-idx'));
+          let offset = idx - state.heroIndex;
+          if (offset > n / 2) offset -= n;
+          if (offset < -n / 2) offset += n;
+
+          const abs = Math.abs(offset);
+
+          if (abs > 2) {
+            card.style.opacity = '0';
+            card.style.pointerEvents = 'none';
+            card.style.zIndex = '1';
+            card.style.transform = `translate(-50%, -50%) translate3d(${offset > 0 ? spreadX * 1.9 : -spreadX * 1.9}px, 24px, -280px) scale(0.62)`;
+            return;
+          }
+
+          const tx = offset * spreadX * (abs === 2 ? 0.86 : 1);
+          const ty = abs === 0 ? 0 : abs === 1 ? 14 : 28;
+          const tz = abs === 0 ? 45 : abs === 1 ? -110 : -230;
+          const ry = offset * -13;
+          const scale = abs === 0 ? 1 : abs === 1 ? 0.82 : 0.68;
+          const opacity = abs === 0 ? 1 : abs === 1 ? (vw < 640 ? 0.5 : 0.78) : (vw < 768 ? 0 : 0.42);
+          const blur = abs === 0 ? 0 : abs === 1 ? 0.35 : 0.55;
+          const bright = abs === 0 ? 1 : abs === 1 ? 0.92 : 0.84;
+
+          card.style.zIndex = String(30 - abs * 10);
+          card.style.opacity = String(opacity);
+          card.style.pointerEvents = opacity > 0.05 ? 'auto' : 'none';
+          card.style.filter = abs === 0 ? 'none' : `brightness(${bright}) blur(${blur}px)`;
+          card.style.transform = `translate(-50%, -50%) translate3d(${tx}px, ${ty}px, ${tz}px) rotateY(${ry}deg) scale(${scale})`;
+        });
+
+        const activeItem = items[state.heroIndex];
+        document.getElementById('heroCounter').textContent = `${pad2(state.heroIndex + 1)} / ${pad2(n)}`;
+        document.getElementById('heroActiveFilm').textContent = activeItem.film || 'PHOTO';
+        document.getElementById('heroActiveTitleEn').textContent = activeItem.titleEn;
+        document.getElementById('heroActiveTitleZh').textContent = activeItem.titleZh;
+        document.getElementById('heroProgressBar').style.width = `${((state.heroIndex + 1) / n) * 100}%`;
+
+        document.querySelectorAll('#heroThumbStrip [data-hero-thumb]').forEach(btn => {
+          const idx = Number(btn.getAttribute('data-hero-thumb'));
+          const active = idx === state.heroIndex;
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-bronze', active);
+          btn.classList.toggle('opacity-100', active);
+          btn.classList.toggle('scale-105', active);
+          btn.classList.toggle('opacity-45', !active);
+          btn.classList.toggle('hover:opacity-85', !active);
+        });
+      }
+
+      // ======================================================================
+      // RENDER: GALLERY FILTERS, DARKROOM ORBIT STAGE & BORDERLESS MASONRY
+      // ======================================================================
+      function renderCategoryFilters() {
+        const bar = document.getElementById('categoryFilterBar');
+        const allWorks = state.config.works;
+
+        bar.innerHTML = (state.config.categories || []).map(cat => {
+          const count = cat.id === 'all'
+            ? allWorks.length
+            : allWorks.filter(w => w.category === cat.id).length;
+          const active = state.activeCategory === cat.id;
+
+          return `
+            <button type="button" data-cat-id="${escapeHtml(cat.id)}"
+                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm whitespace-nowrap border transition-all duration-300 ${
+                      active
+                        ? 'bg-ink text-paper border-ink font-medium'
+                        : 'bg-ivory/80 text-ink/80 border-ink/15 hover:border-bronze/60 hover:text-ink'
+                    }">
+              <span>${escapeHtml(cat.labelEn)}</span>
+              <span class="${active ? 'text-paper/75' : 'text-stone'} text-[11px]">${escapeHtml(cat.labelZh)}</span>
+              <span class="font-mono text-[10px] ml-0.5 ${active ? 'text-amberfilm' : 'text-bronze'}">${pad2(count)}</span>
+            </button>
+          `;
+        }).join('');
+
+        bar.querySelectorAll('[data-cat-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.getAttribute('data-cat-id');
+            state.orbitIndex = 0;
+            renderCategoryFilters();
+            renderGallery();
+          });
+        });
+      }
+
+      function updateViewButtons() {
+        const orbitBtn = document.getElementById('viewOrbitBtn');
+        const gridBtn = document.getElementById('viewGridBtn');
+        const isOrbit = state.galleryView === 'orbit';
+
+        orbitBtn.setAttribute('aria-selected', String(isOrbit));
+        gridBtn.setAttribute('aria-selected', String(!isOrbit));
+
+        orbitBtn.className = `inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm transition-all duration-300 ${
+          isOrbit ? 'bg-ink text-paper font-medium shadow-sm' : 'text-stone hover:text-ink'
+        }`;
+        gridBtn.className = `inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm transition-all duration-300 ${
+          !isOrbit ? 'bg-ink text-paper font-medium shadow-sm' : 'text-stone hover:text-ink'
+        }`;
+      }
+
+      function renderGallery() {
+        updateViewButtons();
+        const items = getFilteredWorks();
+        const orbitWrap = document.getElementById('orbitViewContainer');
+        const gridWrap = document.getElementById('gridViewContainer');
+        const emptyWrap = document.getElementById('galleryEmptyState');
+
+        if (!items.length) {
+          orbitWrap.classList.add('hidden');
+          gridWrap.classList.add('hidden');
+          emptyWrap.classList.remove('hidden');
+          return;
+        }
+        emptyWrap.classList.add('hidden');
+
+        if (state.orbitIndex >= items.length) state.orbitIndex = 0;
+
+        if (state.galleryView === 'orbit') {
+          orbitWrap.classList.remove('hidden');
+          gridWrap.classList.add('hidden');
+          buildOrbitStage(items);
+        } else {
+          orbitWrap.classList.add('hidden');
+          gridWrap.classList.remove('hidden');
+          buildMasonryGrid(items);
+        }
+      }
+
+      // ── DARKROOM ORBIT 3D RING STAGE ───────────────────────────────────────
+      function buildOrbitStage(items) {
+        const track = document.getElementById('orbitTrack');
+        const scrubber = document.getElementById('orbitScrubber');
+
+        track.innerHTML = items.map((item, idx) => `
+          <div class="orbit-card group cursor-pointer" data-orbit-idx="${idx}">
+            <div class="relative overflow-hidden rounded-md bg-darkroom shadow-[0_26px_75px_rgba(0,0,0,0.75)]">
+              <img src="${escapeHtml(item.url)}"
+                   alt="${escapeHtml(item.titleEn)}"
+                   draggable="false"
+                   decoding="async"
+                   class="orbit-img block w-[208px] h-[296px] sm:w-[248px] sm:h-[354px] md:w-[270px] md:h-[386px] object-cover gallery-photo pointer-events-none" />
+            </div>
+          </div>
+        `).join('');
+
+        track.querySelectorAll('.orbit-img').forEach(img => {
+          const onReady = () => applyNaturalCardSize(img, 'orbit');
+          if (img.complete && img.naturalWidth) onReady();
+          else img.addEventListener('load', onReady, { once: true });
+        });
+
+        track.querySelectorAll('[data-orbit-idx]').forEach(card => {
+          card.addEventListener('click', () => {
+            const idx = Number(card.getAttribute('data-orbit-idx'));
+            if (idx === state.orbitIndex) {
+              openLightbox(items, idx);
+            } else {
+              state.orbitIndex = idx;
+              updateOrbitPositions(items);
+            }
+          });
+        });
+
+        if (scrubber) {
+          scrubber.innerHTML = items.map((item, idx) => `
+            <button type="button" data-orbit-tick="${idx}" title="${pad2(idx + 1)} — ${escapeHtml(item.titleEn)}"
+                    aria-label="Jump to work ${idx + 1}"
+                    class="h-5 flex-1 min-w-[14px] max-w-[48px] flex items-center justify-center group focus:outline-none">
+              <span class="block w-full h-[2.5px] rounded-full transition-all duration-300"></span>
+            </button>
+          `).join('');
+          scrubber.querySelectorAll('[data-orbit-tick]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.orbitIndex = Number(btn.getAttribute('data-orbit-tick'));
+              updateOrbitPositions(items);
+            });
+          });
+        }
+
+        updateOrbitPositions(items);
+      }
+
+      function updateOrbitPositions(items) {
+        const n = items.length;
+        if (!n) return;
+        const stage = document.getElementById('orbitStage');
+        const stageW = stage.clientWidth || window.innerWidth;
+        const isSmall = stageW < 640;
+
+        const compactFactor = n <= 4 ? 0.72 : 1.0;
+        const rx = (isSmall ? Math.min(stageW * 0.44, 170) : Math.min(stageW * 0.40, 445)) * compactFactor;
+        const ry = (isSmall ? 26 : 78) * compactFactor;
+
+        document.querySelectorAll('#orbitTrack .orbit-card').forEach(card => {
+          const idx = Number(card.getAttribute('data-orbit-idx'));
+
+          if (n === 1) {
+            card.style.transform = 'translate(-50%, -50%) translate3d(0px, 0px, 60px) scale(1.04)';
+            card.style.opacity = '1';
+            card.style.filter = 'none';
+            card.style.zIndex = '50';
+            card.style.pointerEvents = 'auto';
+            return;
+          }
+
+          let delta = idx - state.orbitIndex;
+          if (delta > n / 2) delta -= n;
+          if (delta < -n / 2) delta += n;
+
+          const absDelta = Math.abs(delta);
+          const maxVisible = isSmall ? 1 : Math.min(4, Math.floor((n - 1) / 2));
+          if (absDelta > maxVisible) {
+            card.style.opacity = '0';
+            card.style.pointerEvents = 'none';
+            card.style.zIndex = '1';
+            card.style.transform = `translate(-50%, -50%) translate3d(${delta > 0 ? rx * 0.65 : -rx * 0.65}px, -80px, -240px) scale(0.48)`;
+            return;
+          }
+
+          const slotCount = Math.min(n, 10);
+          const angle = (delta / slotCount) * Math.PI * 2;
+          const sinA = Math.sin(angle);
+          const cosA = Math.cos(angle);
+          const depth = (cosA + 1) / 2;
+
+          const x = sinA * rx;
+          const y = (cosA - 0.12) * ry * 0.52 - (1 - depth) * (isSmall ? 18 : 60);
+          const z = (depth - 0.5) * 290;
+          const scale = idx === state.orbitIndex ? (isSmall ? 1.0 : 1.06) : (0.58 + depth * 0.36);
+          const rotateY = -sinA * (isSmall ? 14 : 19);
+          const opacity = idx === state.orbitIndex ? 1 : (0.28 + Math.pow(depth, 1.25) * 0.65);
+          const bright = idx === state.orbitIndex ? 1 : (0.55 + depth * 0.38);
+          const blur = idx === state.orbitIndex ? 0 : Math.min((1 - depth) * 0.55, 0.55);
+
+          card.style.zIndex = String(idx === state.orbitIndex ? 50 : Math.round(depth * 40) + 2);
+          card.style.opacity = String(opacity);
+          card.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
+          card.style.filter = idx === state.orbitIndex ? 'none' : `brightness(${bright.toFixed(2)}) blur(${blur.toFixed(2)}px)`;
+          card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${rotateY.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+        });
+
+        const active = items[state.orbitIndex];
+        document.getElementById('orbitFilmStock').textContent = active.film || 'PHOTO';
+        document.getElementById('orbitTitleEn').textContent = active.titleEn;
+        document.getElementById('orbitTitleZh').textContent = active.titleZh;
+        document.getElementById('orbitPagination').innerHTML = `${pad2(state.orbitIndex + 1)} <span class="text-cream/55">/ ${pad2(n)}</span>`;
+
+        document.querySelectorAll('#orbitScrubber [data-orbit-tick]').forEach(btn => {
+          const idx = Number(btn.getAttribute('data-orbit-tick'));
+          const bar = btn.firstElementChild;
+          if (!bar) return;
+          if (idx === state.orbitIndex) {
+            bar.className = 'block w-full h-[3.5px] rounded-full bg-amberfilm transition-all duration-300';
+          } else {
+            bar.className = 'block w-full h-[2px] rounded-full bg-cream/25 group-hover:bg-cream/65 transition-all duration-300';
+          }
+        });
+      }
+
+      // ── BORDERLESS MASONRY GRID ────────────────────────────────────────────
+      function buildMasonryGrid(items) {
+        const grid = document.getElementById('masonryGrid');
+        grid.innerHTML = items.map((item, idx) => `
+          <figure data-grid-idx="${idx}"
+                  class="group break-inside-avoid cursor-pointer animate-fade-up"
+                  style="animation-delay: ${Math.min(idx * 40, 320)}ms;">
+            <div class="overflow-hidden rounded-sm bg-linen shadow-[0_12px_34px_rgba(27,25,23,0.12)]">
+              <img src="${escapeHtml(item.url)}"
+                   alt="${escapeHtml(item.titleEn)}"
+                   decoding="async"
+                   class="w-full h-auto block gallery-photo group-hover:scale-[1.02]" />
+            </div>
+            <figcaption class="mt-3 px-0.5 flex items-baseline gap-2.5 min-w-0">
+              <span class="font-mono text-xs tracking-[0.14em] text-bronze shrink-0">
+                ${escapeHtml(item.frameNo || pad2(idx + 1))}
+              </span>
+              <span class="font-serif text-sm sm:text-base text-ink group-hover:text-bronze transition-colors truncate">
+                ${escapeHtml(item.titleEn)}
+              </span>
+              <span class="text-xs text-stone font-normal truncate hidden sm:inline">
+                ${escapeHtml(item.titleZh)}
+              </span>
+            </figcaption>
+          </figure>
+        `).join('');
+
+        grid.querySelectorAll('[data-grid-idx]').forEach(fig => {
+          fig.addEventListener('click', () => {
+            const idx = Number(fig.getAttribute('data-grid-idx'));
+            openLightbox(items, idx);
+          });
+        });
+      }
+
+      // ======================================================================
+      // LIGHTBOX MODAL (DARKROOM PROJECTION)
+      // ======================================================================
+      function openLightbox(items, index) {
+        if (!items || !items.length) return;
+        state.lightbox.open = true;
+        state.lightbox.items = items;
+        state.lightbox.index = index;
+
+        const modal = document.getElementById('lightboxModal');
+        modal.classList.remove('hidden');
+        requestAnimationFrame(() => modal.classList.remove('opacity-0'));
+        document.body.style.overflow = 'hidden';
+        renderLightboxFrame();
+      }
+
+      function closeLightbox() {
+        if (!state.lightbox.open) return;
+        state.lightbox.open = false;
+        const modal = document.getElementById('lightboxModal');
+        modal.classList.add('opacity-0');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          if (!state.editorOpen) document.body.style.overflow = '';
+        }, 260);
+      }
+
+      function stepLightbox(dir) {
+        const len = state.lightbox.items.length;
+        if (!len) return;
+        state.lightbox.index = (state.lightbox.index + dir + len) % len;
+        renderLightboxFrame();
+      }
+
+      function renderLightboxFrame() {
+        const { items, index } = state.lightbox;
+        const item = items[index];
+        if (!item) return;
+
+        const img = document.getElementById('lbImage');
+        img.style.opacity = '0.25';
+        img.onload = () => { img.style.opacity = '1'; };
+        img.src = item.url;
+        img.alt = item.titleEn;
+
+        document.getElementById('lbCounter').textContent = `${pad2(index + 1)} / ${pad2(items.length)}`;
+        document.getElementById('lbFilm').textContent = item.film || 'PHOTO';
+        document.getElementById('lbTitleEn').textContent = item.titleEn;
+        document.getElementById('lbTitleZh').textContent = item.titleZh;
+        document.getElementById('lbCategory').textContent = getCategoryLabel(item.category);
+        document.getElementById('lbLocation').textContent = item.location || '';
+      }
+
+      // ======================================================================
+      // SCROLL PROGRESS + FLOATING WHATSAPP SMART VISIBILITY + SCROLL REVEAL
+      // ======================================================================
+      function updateScrollUI() {
+        // 1. Top 2px reading progress bar
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        const bar = document.getElementById('scrollProgressBar');
+        if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+
+        // 2. Floating WhatsApp: reveal past Hero, lift cleanly above Footer
+        const btn = document.getElementById('floatingWhatsappBtn');
+        const hero = document.getElementById('top');
+        const footer = document.getElementById('siteFooter');
+        if (!btn || !hero || !footer) return;
+
+        const heroThreshold = Math.max(hero.offsetHeight * 0.72, 360);
+        const pastHero = window.scrollY > heroThreshold;
+        const footerRect = footer.getBoundingClientRect();
+        const footerOverlap = Math.max(0, window.innerHeight - footerRect.top);
+
+        if (pastHero) {
+          btn.classList.remove('opacity-0', 'pointer-events-none');
+          btn.classList.add('opacity-100', 'pointer-events-auto');
+          const liftY = footerOverlap > 0 ? -(footerOverlap + 16) : 0;
+          btn.style.transform = `translateY(${liftY}px)`;
+        } else {
+          btn.classList.add('opacity-0', 'pointer-events-none');
+          btn.classList.remove('opacity-100', 'pointer-events-auto');
+          btn.style.transform = 'translateY(16px)';
+        }
+      }
+
+      function initScrollReveal() {
+        const blocks = document.querySelectorAll('.reveal-block');
+        if (!('IntersectionObserver' in window)) {
+          blocks.forEach(b => b.classList.add('is-visible'));
+          return;
+        }
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        blocks.forEach(b => obs.observe(b));
+      }
+
+      // ======================================================================
+      // DRAG / SWIPE HELPER
+      // ======================================================================
+      function attachHorizontalSwipe(element, onLeft, onRight) {
+        let startX = 0;
+        let startY = 0;
+        let tracking = false;
+
+        element.addEventListener('pointerdown', e => {
+          if (e.target.closest('button')) return;
+          startX = e.clientX;
+          startY = e.clientY;
+          tracking = true;
+        });
+
+        element.addEventListener('pointerup', e => {
+          if (!tracking) return;
+          tracking = false;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+            if (dx < 0) onLeft();
+            else onRight();
+          }
+        });
+
+        element.addEventListener('pointercancel', () => { tracking = false; });
+      }
+
+      // ======================================================================
+      // LIVE STUDIO CMS DRAWER
+      // ======================================================================
+      function openEditor() {
+        state.editorOpen = true;
+        const backdrop = document.getElementById('editorBackdrop');
+        const drawer = document.getElementById('editorDrawer');
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('invisible');
+        drawer.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          drawer.classList.remove('translate-x-full');
+        });
+        document.body.style.overflow = 'hidden';
+        syncEditorFields();
+      }
+
+      function closeEditor() {
+        state.editorOpen = false;
+        const backdrop = document.getElementById('editorBackdrop');
+        const drawer = document.getElementById('editorDrawer');
+        backdrop.classList.add('opacity-0');
+        drawer.classList.add('translate-x-full');
+        drawer.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+          drawer.classList.add('invisible');
+          if (!state.lightbox.open) document.body.style.overflow = '';
+        }, 300);
+      }
+
+      function switchEditorTab(tab) {
+        state.editorTab = tab;
+        const isProfile = tab === 'profile';
+        document.getElementById('editorProfilePane').classList.toggle('hidden', !isProfile);
+        document.getElementById('editorWorksPane').classList.toggle('hidden', isProfile);
+
+        document.getElementById('tabProfileBtn').className = `px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+          isProfile ? 'bg-ink text-paper' : 'text-stone hover:text-ink'
+        }`;
+        document.getElementById('tabWorksBtn').className = `px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+          !isProfile ? 'bg-ink text-paper' : 'text-stone hover:text-ink'
+        }`;
+      }
+
+      function getByPath(obj, path) {
+        return path.split('.').reduce((acc, k) => (acc ? acc[k] : ''), obj);
+      }
+      function setByPath(obj, path, value) {
+        const parts = path.split('.');
+        const last = parts.pop();
+        const target = parts.reduce((acc, k) => acc[k], obj);
+        if (target) target[last] = value;
+      }
+
+      function syncEditorFields() {
+        document.querySelectorAll('#editorProfilePane [data-bind]').forEach(input => {
+          const path = input.getAttribute('data-bind');
+          input.value = getByPath(state.config, path) || '';
+        });
+
+        const statsWrap = document.getElementById('editorStatsList');
+        statsWrap.innerHTML = (state.config.about.stats || []).map((st, idx) => `
+          <div class="grid grid-cols-3 gap-2">
+            <input data-stat-idx="${idx}" data-stat-key="value" value="${escapeHtml(st.value)}" placeholder="数值"
+                   class="bg-paper border border-ink/15 rounded-lg px-2.5 py-1.5 text-xs font-serif text-ink focus:outline-none focus:border-bronze" />
+            <input data-stat-idx="${idx}" data-stat-key="labelEn" value="${escapeHtml(st.labelEn)}" placeholder="EN Label"
+                   class="bg-paper border border-ink/15 rounded-lg px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-bronze" />
+            <input data-stat-idx="${idx}" data-stat-key="labelZh" value="${escapeHtml(st.labelZh)}" placeholder="中文标签"
+                   class="bg-paper border border-ink/15 rounded-lg px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-bronze" />
+          </div>
+        `).join('');
+
+        statsWrap.querySelectorAll('[data-stat-idx]').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const i = Number(inp.getAttribute('data-stat-idx'));
+            const k = inp.getAttribute('data-stat-key');
+            state.config.about.stats[i][k] = inp.value;
+            saveConfig();
+            renderStaticContent();
+          });
+        });
+
+        renderEditorWorksList();
+      }
+
+      function renderEditorWorksList() {
+        const works = state.config.works;
+        document.getElementById('editorWorksCount').textContent = works.length;
+
+        const newCatSel = document.getElementById('newWorkCategory');
+        if (newCatSel) {
+          const prevVal = newCatSel.value;
+          const cats = (state.config.categories || []).filter(c => c.id !== 'all');
+          newCatSel.innerHTML = cats.map(c =>
+            `<option value="${escapeHtml(c.id)}">${escapeHtml(c.labelEn)} ${escapeHtml(c.labelZh)}</option>`
+          ).join('');
+          if (prevVal && cats.some(c => c.id === prevVal)) newCatSel.value = prevVal;
+        }
+
+        const list = document.getElementById('editorWorksList');
+        list.innerHTML = works.map((w, idx) => `
+          <div class="p-3 rounded-xl bg-paper border border-ink/15 space-y-2.5" data-work-row="${idx}">
+            <div class="flex items-center gap-3">
+              <img src="${escapeHtml(w.url)}" alt="" class="w-14 h-14 rounded-sm object-cover shrink-0 bg-linen" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] text-bronze">${escapeHtml(w.frameNo || pad2(idx + 1))}</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" data-work-move="-1" data-idx="${idx}" title="Move Up"
+                            class="w-6 h-6 rounded border border-ink/15 text-[10px] text-stone hover:text-ink hover:border-bronze disabled:opacity-30" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                    <button type="button" data-work-move="1" data-idx="${idx}" title="Move Down"
+                            class="w-6 h-6 rounded border border-ink/15 text-[10px] text-stone hover:text-ink hover:border-bronze disabled:opacity-30" ${idx === works.length - 1 ? 'disabled' : ''}>↓</button>
+                    <button type="button" data-work-del="${idx}" title="Delete"
+                            class="px-2 h-6 rounded border border-red-400/50 text-[10px] text-red-700 hover:bg-red-500/10">删除</button>
+                  </div>
+                </div>
+                <input data-work-edit="${idx}" data-field="url" value="${escapeHtml(w.url)}"
+                       class="mt-1.5 w-full bg-ivory border border-ink/15 rounded px-2 py-1 text-[11px] font-mono text-ink/90 focus:outline-none focus:border-bronze" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input data-work-edit="${idx}" data-field="titleEn" value="${escapeHtml(w.titleEn)}" placeholder="English Title"
+                     class="bg-ivory border border-ink/15 rounded px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-bronze" />
+              <input data-work-edit="${idx}" data-field="titleZh" value="${escapeHtml(w.titleZh)}" placeholder="中文标题"
+                     class="bg-ivory border border-ink/15 rounded px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:border-bronze" />
+            </div>
+            <div class="grid grid-cols-2 gap-2 items-center">
+              <select data-work-edit="${idx}" data-field="category"
+                      class="bg-ivory border border-ink/15 rounded px-2 py-1.5 text-xs text-ink focus:outline-none focus:border-bronze">
+                ${(state.config.categories || []).filter(c => c.id !== 'all').map(c =>
+                  `<option value="${escapeHtml(c.id)}" ${w.category === c.id ? 'selected' : ''}>${escapeHtml(c.labelEn)} ${escapeHtml(c.labelZh)}</option>`
+                ).join('')}
+              </select>
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-stone cursor-pointer justify-end">
+                <input type="checkbox" data-work-featured="${idx}" ${w.featured ? 'checked' : ''} class="accent-[#8C5E38]" />
+                <span>首屏轮播 Hero</span>
+              </label>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-work-edit]').forEach(el => {
+          const eventName = el.tagName === 'SELECT' ? 'change' : 'input';
+          el.addEventListener(eventName, () => {
+            const idx = Number(el.getAttribute('data-work-edit'));
+            const field = el.getAttribute('data-field');
+            state.config.works[idx][field] = el.value;
+            if (field === 'url') {
+              const rowImg = el.closest('[data-work-row]').querySelector('img');
+              if (rowImg) rowImg.src = el.value;
+            }
+            saveConfig();
+            refreshAllViews();
+          });
+        });
+
+        list.querySelectorAll('[data-work-featured]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const idx = Number(cb.getAttribute('data-work-featured'));
+            state.config.works[idx].featured = cb.checked;
+            saveConfig();
+            buildHeroStage();
+          });
+        });
+
+        list.querySelectorAll('[data-work-move]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-idx'));
+            const dir = Number(btn.getAttribute('data-work-move'));
+            const target = idx + dir;
+            if (target < 0 || target >= state.config.works.length) return;
+            const arr = state.config.works;
+            [arr[idx], arr[target]] = [arr[target], arr[idx]];
+            renumberFrames();
+            saveConfig();
+            renderEditorWorksList();
+            refreshAllViews();
+          });
+        });
+
+        list.querySelectorAll('[data-work-del]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-work-del'));
+            state.config.works.splice(idx, 1);
+            renumberFrames();
+            saveConfig();
+            renderEditorWorksList();
+            refreshAllViews();
+            showToast('已删除该作品');
+          });
+        });
+      }
+
+      function renumberFrames() {
+        state.config.works.forEach((w, i) => {
+          w.frameNo = pad2(i + 1);
+        });
+      }
+
+      function exportConfigJs() {
+        const header = `/**
+ * ============================================================================
+ * SITE_CONFIG — SHELDON 摄影作品集配置 (Exported from Live Studio CMS)
+ * ============================================================================
+ * 将本文件覆盖项目目录中的 config.js 即可永久生效。
+ * 本地图片请放入 images/ 文件夹，路径写为 "images/<分类>/xxx.jpg"。
+ * ============================================================================
+ */
+
+window.SITE_CONFIG = `;
+        const content = header + JSON.stringify(state.config, null, 2) + ';\n';
+        const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'config.js';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('已导出 config.js · 覆盖原文件即可上线');
+      }
+
+      function refreshAllViews() {
+        renderStaticContent();
+        buildHeroStage();
+        renderCategoryFilters();
+        renderGallery();
+      }
+
+      // ======================================================================
+      // BIND EVENTS & INITIALIZE
+      // ======================================================================
+      function bindEvents() {
+        document.getElementById('heroPrevBtn').addEventListener('click', () => {
+          const n = getHeroWorks().length;
+          if (!n) return;
+          state.heroIndex = (state.heroIndex - 1 + n) % n;
+          updateHeroPositions();
+        });
+        document.getElementById('heroNextBtn').addEventListener('click', () => {
+          const n = getHeroWorks().length;
+          if (!n) return;
+          state.heroIndex = (state.heroIndex + 1) % n;
+          updateHeroPositions();
+        });
+        attachHorizontalSwipe(
+          document.getElementById('heroStage'),
+          () => document.getElementById('heroNextBtn').click(),
+          () => document.getElementById('heroPrevBtn').click()
+        );
+
+        document.getElementById('viewOrbitBtn').addEventListener('click', () => {
+          state.galleryView = 'orbit';
+          renderGallery();
+        });
+        document.getElementById('viewGridBtn').addEventListener('click', () => {
+          state.galleryView = 'grid';
+          renderGallery();
+        });
+
+        document.getElementById('orbitPrevBtn').addEventListener('click', () => {
+          const items = getFilteredWorks();
+          if (!items.length) return;
+          state.orbitIndex = (state.orbitIndex - 1 + items.length) % items.length;
+          updateOrbitPositions(items);
+        });
+        document.getElementById('orbitNextBtn').addEventListener('click', () => {
+          const items = getFilteredWorks();
+          if (!items.length) return;
+          state.orbitIndex = (state.orbitIndex + 1) % items.length;
+          updateOrbitPositions(items);
+        });
+        document.getElementById('orbitOpenLightboxBtn').addEventListener('click', () => {
+          const items = getFilteredWorks();
+          openLightbox(items, state.orbitIndex);
+        });
+        attachHorizontalSwipe(
+          document.getElementById('orbitStage'),
+          () => document.getElementById('orbitNextBtn').click(),
+          () => document.getElementById('orbitPrevBtn').click()
+        );
+
+        document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+        document.getElementById('lbPrevBtn').addEventListener('click', () => stepLightbox(-1));
+        document.getElementById('lbNextBtn').addEventListener('click', () => stepLightbox(1));
+        document.getElementById('lbStage').addEventListener('click', e => {
+          if (e.target.id === 'lbStage') closeLightbox();
+        });
+        attachHorizontalSwipe(
+          document.getElementById('lbStage'),
+          () => stepLightbox(1),
+          () => stepLightbox(-1)
+        );
+
+        document.addEventListener('keydown', e => {
+          if (state.lightbox.open) {
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowLeft') stepLightbox(-1);
+            else if (e.key === 'ArrowRight') stepLightbox(1);
+            return;
+          }
+          if (state.editorOpen && e.key === 'Escape') {
+            closeEditor();
+            return;
+          }
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+          if (state.galleryView === 'orbit') {
+            const rect = document.getElementById('gallery').getBoundingClientRect();
+            const inView = rect.top < window.innerHeight * 0.6 && rect.bottom > window.innerHeight * 0.25;
+            if (inView && e.key === 'ArrowLeft') document.getElementById('orbitPrevBtn').click();
+            if (inView && e.key === 'ArrowRight') document.getElementById('orbitNextBtn').click();
+          }
+        });
+
+        document.getElementById('openEditorBtn').addEventListener('click', openEditor);
+        document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
+        document.getElementById('editorBackdrop').addEventListener('click', closeEditor);
+        document.getElementById('tabProfileBtn').addEventListener('click', () => switchEditorTab('profile'));
+        document.getElementById('tabWorksBtn').addEventListener('click', () => switchEditorTab('works'));
+
+        document.querySelectorAll('#editorProfilePane [data-bind]').forEach(input => {
+          input.addEventListener('input', () => {
+            setByPath(state.config, input.getAttribute('data-bind'), input.value);
+            saveConfig();
+            renderStaticContent();
+          });
+        });
+
+        document.getElementById('addWorkForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const url = document.getElementById('newWorkUrl').value.trim();
+          const titleEn = document.getElementById('newWorkTitleEn').value.trim();
+          const titleZh = document.getElementById('newWorkTitleZh').value.trim();
+          const category = document.getElementById('newWorkCategory').value;
+          const film = document.getElementById('newWorkFilm').value.trim() || 'PHOTO';
+          const featured = document.getElementById('newWorkFeatured').checked;
+
+          if (!url || !titleEn) return;
+
+          state.config.works.unshift({
+            id: 'w-' + Date.now(),
+            frameNo: '01',
+            titleEn,
+            titleZh: titleZh || titleEn,
+            category,
+            film,
+            location: 'Custom',
+            featured,
+            url
+          });
+          renumberFrames();
+          saveConfig();
+          e.target.reset();
+          document.getElementById('newWorkFilm').value = 'PHOTO';
+          renderEditorWorksList();
+          refreshAllViews();
+          showToast('已添加新作品并实时更新');
+        });
+
+        document.getElementById('resetConfigBtn').addEventListener('click', () => {
+          if (!confirm('确定要恢复为 config.js 的默认内容吗？当前未导出的本地修改将被清除。')) return;
+          localStorage.removeItem(STORAGE_KEY);
+          state.config = JSON.parse(JSON.stringify(BASE_CONFIG));
+          state.heroIndex = 0;
+          state.orbitIndex = 0;
+          syncEditorFields();
+          refreshAllViews();
+          showToast('已恢复默认配置');
+        });
+
+        document.getElementById('exportConfigBtn').addEventListener('click', exportConfigJs);
+
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            updateHeroPositions();
+            if (state.galleryView === 'orbit') {
+              updateOrbitPositions(getFilteredWorks());
+            }
+            updateScrollUI();
+          }, 90);
+        });
+
+        window.addEventListener('scroll', updateScrollUI, { passive: true });
+      }
+
+      bindEvents();
+      refreshAllViews();
+      initScrollReveal();
+      updateScrollUI();
+    })();
+  </script>
+</body>
+</html>
