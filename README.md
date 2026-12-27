@@ -25,5 +25,5 @@ photograph web/
 ```
 
 ## 快速修改与部署
-1. 修改文字、器材、联系方式或作品列表：直接编辑 `config.js`，或在网页底部点击 **Edit Content / 内容管理** 在线修改并 **一键导出 config.js** 覆盖原文件。
-2. 免费上线：整个 `photograph web` 文件夹可直接上传至 GitHub Pages、Netlify、Vercel 或 Cloudflare Pages。
+1. 修改文字、器材、联系方式或作品列表：直接编辑 `config.js`，或在打开网页后 **连续点击页脚 `SHELDON` 5 下**（或访问 `?edit=1`）唤出隐藏的「内容管理」抽屉，修改后点击 **一键导出 config.js** 覆盖原文件。
+2. 免费上线：已通过 GitHub Pages 部署于 `https://xioo-odon.github.io/sheldon-photography/`，推送更新后约 30 秒自动生效。

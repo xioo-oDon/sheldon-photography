@@ -687,35 +687,28 @@
     </div>
   </section>
 
-  <!-- Minimal Footer with Discreet Content Manager Trigger -->
+  <!-- Minimal Footer (Hidden 5-tap trigger on SHELDON opens Studio CMS) -->
   <footer id="siteFooter" class="relative z-10 border-t border-ink/10 py-8 sm:py-10 bg-paper">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone">
       <div class="flex items-center gap-3 font-mono tracking-[0.14em] uppercase whitespace-nowrap">
-        <span id="footerBrand" class="text-ink shrink-0">SHELDON</span>
+        <span id="footerBrand" class="text-ink shrink-0 select-none">SHELDON</span>
         <span class="text-ink/25">·</span>
         <span id="footerCopyright" class="truncate">© 2026 SHELDON PHOTOGRAPHY.</span>
       </div>
 
-      <div class="flex items-center gap-4 sm:gap-5 shrink-0">
+      <div class="flex items-center gap-5 shrink-0">
         <a id="footerEmail" href="mailto:xiaokweel@gmail.com"
            class="hidden md:inline font-mono text-[10px] tracking-[0.16em] text-stone hover:text-bronze transition-colors whitespace-nowrap">
           xiaokweel@gmail.com
         </a>
         <a id="footerInstagram" href="#" target="_blank" rel="noopener noreferrer"
-           class="hidden sm:inline font-mono text-[10px] tracking-[0.18em] uppercase text-stone hover:text-bronze transition-colors whitespace-nowrap">
+           class="font-mono text-[10px] tracking-[0.18em] uppercase text-stone hover:text-bronze transition-colors whitespace-nowrap">
           Instagram
         </a>
         <a id="footerBehance" href="#" target="_blank" rel="noopener noreferrer"
-           class="hidden sm:inline font-mono text-[10px] tracking-[0.18em] uppercase text-stone hover:text-bronze transition-colors whitespace-nowrap">
+           class="font-mono text-[10px] tracking-[0.18em] uppercase text-stone hover:text-bronze transition-colors whitespace-nowrap">
           Behance
         </a>
-        <button id="openEditorBtn" type="button"
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-ink/15 text-[11px] text-stone hover:text-bronze hover:border-bronze/50 transition-colors whitespace-nowrap shrink-0">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"/>
-          </svg>
-          <span>Edit Content / 内容管理</span>
-        </button>
       </div>
     </div>
   </footer>
@@ -2101,7 +2094,26 @@ window.SITE_CONFIG = `;
           }
         });
 
-        document.getElementById('openEditorBtn').addEventListener('click', openEditor);
+        // Hidden CMS trigger: tap footer "SHELDON" 5 times rapidly, or open URL with ?edit=1
+        const footerBrandEl = document.getElementById('footerBrand');
+        let secretClicks = 0;
+        let secretTimer = null;
+        if (footerBrandEl) {
+          footerBrandEl.addEventListener('click', () => {
+            secretClicks++;
+            clearTimeout(secretTimer);
+            if (secretClicks >= 5) {
+              secretClicks = 0;
+              openEditor();
+            } else {
+              secretTimer = setTimeout(() => { secretClicks = 0; }, 2200);
+            }
+          });
+        }
+        if (new URLSearchParams(window.location.search).get('edit') === '1') {
+          setTimeout(openEditor, 250);
+        }
+
         document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
         document.getElementById('editorBackdrop').addEventListener('click', closeEditor);
         document.getElementById('tabProfileBtn').addEventListener('click', () => switchEditorTab('profile'));
